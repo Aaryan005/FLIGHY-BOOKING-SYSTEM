@@ -9,6 +9,7 @@ import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
@@ -38,6 +39,11 @@ public class Airport {
     @NotBlank
     @Column(nullable = false)
     private String country;
+
+
+    @Column(nullable = false)
+    private BigDecimal airportCharge;
+
 
     @CreationTimestamp
     private LocalDateTime createdAt;

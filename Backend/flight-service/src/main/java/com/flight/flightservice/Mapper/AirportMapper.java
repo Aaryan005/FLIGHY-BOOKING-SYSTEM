@@ -14,6 +14,7 @@ public class AirportMapper {
         airport.setAirportName(request.airportName());
         airport.setCity(request.city());
         airport.setCountry(request.country());
+        airport.setAirportCharge(request.airportCharge());
 
         return airport;
     }
@@ -25,7 +26,8 @@ public class AirportMapper {
                 airport.getAirportCode(),
                 airport.getAirportName(),
                 airport.getCity(),
-                airport.getCountry()
+                airport.getCountry(),
+                airport.getAirportCharge()
         );
     }
 }

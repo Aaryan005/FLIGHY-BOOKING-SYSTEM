@@ -3,6 +3,8 @@ package com.flight.flightservice.Service.ServiceImpl;
 import com.flight.flightservice.Dto.AirportRequest;
 import com.flight.flightservice.Dto.AirportResponse;
 import com.flight.flightservice.Entity.Airport;
+import com.flight.flightservice.Exception.AirportDeletionException;
+import com.flight.flightservice.Exception.AirportNotFoundException;
 import com.flight.flightservice.Mapper.AirportMapper;
 import com.flight.flightservice.Repository.AirportRepository;
 import com.flight.flightservice.Service.AirportService;
@@ -36,7 +38,7 @@ public class AirportServiceImpl implements AirportService {
 
         Airport airport = airportRepository.findById(airportId)
                 .orElseThrow(() ->
-                        new RuntimeException("Airport not found with id: " + airportId));
+                        new AirportNotFoundException("Airport not found with id: " + airportId));
 
         return AirportMapper.toResponse(airport);
     }
@@ -56,12 +58,13 @@ public class AirportServiceImpl implements AirportService {
 
         Airport airport = airportRepository.findById(airportId)
                 .orElseThrow(() ->
-                        new RuntimeException("Airport not found with id: " + airportId));
+                        new AirportNotFoundException("Airport not found with id: " + airportId));
 
         airport.setAirportCode(request.airportCode());
         airport.setAirportName(request.airportName());
         airport.setCity(request.city());
         airport.setCountry(request.country());
+        airport.setAirportCharge(request.airportCharge());
 
         Airport updatedAirport = airportRepository.save(airport);
 
@@ -71,11 +74,21 @@ public class AirportServiceImpl implements AirportService {
     @Override
     public void deleteAirport(Long airportId) {
 
-        Airport airport = airportRepository.findById(airportId)
+        Airport airport = airportRepository
+                .findById(airportId)
                 .orElseThrow(() ->
-                        new RuntimeException("Airport not found with id: " + airportId));
+                        new RuntimeException("Airport not found"));
 
-        airportRepository.delete(airport);
+        try {
+
+            airportRepository.delete(airport);
+
+        } catch (Exception e) {
+
+            throw new AirportDeletionException(
+                    "Airport cannot be deleted because it is linked with one or more flights."
+            );
+        }
     }
 
     @Override
@@ -83,7 +96,7 @@ public class AirportServiceImpl implements AirportService {
 
         Airport airport = airportRepository.findByAirportCode(airportCode)
                 .orElseThrow(() ->
-                        new RuntimeException("Airport not found with code: " + airportCode));
+                        new AirportNotFoundException("Airport not found with code: " + airportCode));
 
         return AirportMapper.toResponse(airport);
     }
