@@ -19,6 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -36,8 +37,71 @@ public class BookingServiceImpl implements BookingService {
     private final FareFeignClient fareFeignClient;
 
 
+    private BookingResponse buildBookingResponse(
+            Booking booking
+    ) {
+
+        FlightResponse flight =
+                flightFeignClient.getFlightById(
+                        booking.getFlightId()
+                );
+
+        List<PassengerResponse> passengers =
+                booking.getPassengers()
+                        .stream()
+                        .map(passengerMapper::toResponse)
+                        .toList();
+
+        return new BookingResponse(
+
+                booking.getBookingId(),
+
+                booking.getBookingReference(),
+
+                booking.getUserId(),
+
+                booking.getFlightId(),
+
+                flight.flightNumber(),
+
+                flight.sourceCity(),
+
+                flight.destinationCity(),
+
+                flight.flightDate(),
+
+                booking.getSeatIds(),
+
+                booking.getNumberOfPassengers(),
+
+                booking.getBookingDate(),
+
+                booking.getBaseFare(),
+
+                booking.getGstAmount(),
+
+                booking.getTotalAmount(),
+
+                booking.getStatus(),
+
+                passengers,
+
+                booking.getCreatedAt(),
+
+                booking.getUpdatedAt()
+        );
+    }
+
+
     @Override
     public BookingResponse createBooking(BookingRequest request) {
+
+        if (request.passengers().size()
+                != request.numberOfPassengers()) {
+
+            throw new RuntimeException(
+                    "Passenger count mismatch");
+        }
 
         userFeignClient.getUserById(
                 request.userId()
@@ -64,27 +128,27 @@ public class BookingServiceImpl implements BookingService {
                         "Seat does not belong to selected flight"
                 );
             }
-            if (seat.status() != SeatStatus.AVAILABLE) {
+            System.out.println("Seat ID = " + seat.seatId());
+            System.out.println("Flight ID = " + seat.flightId());
+            System.out.println("Seat Number = " + seat.seatNumber());
+            System.out.println("Seat Status = " + seat.seatStatus());
+            System.out.println("Expected Status = " + SeatStatus.AVAILABLE);
+
+            if (seat.seatStatus() != SeatStatus.AVAILABLE) {
 
                 throw new RuntimeException(
-                        "Seat is already booked"
+                        "Seat is already booked. Current Status = "
+                                + seat.seatStatus()
                 );
             }
-            if (!seat.seatClass().equals(
-                    request.seatClass()
-            )) {
 
-                throw new RuntimeException(
-                        "Seat does not belong to selected class"
-                );
-            }
+
         }
 
         Long seatId =
                 request.passengers()
                         .get(0)
                         .seatId();
-
         FareResponse fareResponse =
                 fareFeignClient.calculateFare(
 
@@ -112,6 +176,13 @@ public class BookingServiceImpl implements BookingService {
                         totalAmount
                 );
 
+        booking.setSeatIds(
+                request.passengers()
+                        .stream()
+                        .map(PassengerRequest::seatId)
+                        .collect(Collectors.toList())
+        );
+
         booking.setBaseFare(
                 fareResponse.baseFare()
         );
@@ -126,59 +197,50 @@ public class BookingServiceImpl implements BookingService {
 
         Booking savedBooking =
                 bookingRepository.save(booking);
+        bookingRepository.flush();
 
-        TicketRequest ticketRequest =
-                new TicketRequest(
 
-                        savedBooking.getBookingId(),
 
-                        savedBooking.getTotalAmount()
-                );
 
-        TicketResponse ticketResponse =
-                ticketFeignClient.generateTicket(
-                        ticketRequest
-                );
-
-        for (PassengerRequest passengerRequest :
-                request.passengers()) {
-
-            seatFeignClient.reserveSeat(
-
-                    new SeatReservationRequest(
-
-                            savedBooking.getBookingId(),
-
-                            savedBooking.getFlightId(),
-
-                            passengerRequest.seatId()
-                    )
-            );
-        }
 
         List<Passenger> passengers =
                 request.passengers()
                         .stream()
                         .map(passengerMapper::toEntity)
-                        .toList();
+                        .collect(Collectors.toList());
 
         for (int i = 0; i < passengers.size(); i++) {
 
             Passenger passenger =
                     passengers.get(i);
 
+            Long seatIdForPassenger =
+                    request.passengers()
+                            .get(i)
+                            .seatId();
+
+            SeatResponse seat =
+                    seatFeignClient.getSeatById(
+                            seatIdForPassenger
+                    );
+
             passenger.setBooking(
                     savedBooking
             );
 
             passenger.setSeatId(
+                    seatIdForPassenger
+            );
 
-                    request.passengers()
-                            .get(i)
-                            .seatId()
+            passenger.setSeatNumber(
+                    seat.seatNumber()
+            );
+
+            System.out.println(
+                    "Saving Seat Number = "
+                            + seat.seatNumber()
             );
         }
-
         passengerRepository.saveAll(
                 passengers
         );
@@ -195,8 +257,73 @@ public class BookingServiceImpl implements BookingService {
                 bookingRepository.save(
                         savedBooking
                 );
+        try {
 
-        return bookingMapper.toResponse(
+            TicketRequest ticketRequest =
+                    new TicketRequest(
+
+                            savedBooking.getBookingId(),
+
+                            savedBooking.getTotalAmount()
+                    );
+
+            ticketFeignClient.generateTicket(
+                    ticketRequest
+            );
+
+            for (PassengerRequest passengerRequest :
+                    request.passengers()) {
+
+                seatFeignClient.reserveSeat(
+
+                        new SeatReservationRequest(
+
+                                savedBooking.getBookingId(),
+
+                                savedBooking.getFlightId(),
+
+                                passengerRequest.seatId()
+                        )
+                );
+            }
+
+            flightFeignClient.decreaseAvailableSeats(
+
+                    request.flightId(),
+
+                    request.numberOfPassengers()
+            );
+
+        } catch (Exception e) {
+
+            for (PassengerRequest passengerRequest :
+                    request.passengers()) {
+
+                try {
+
+                    seatFeignClient.releaseSeat(
+
+                            new SeatReleaseRequest(
+
+                                    savedBooking.getBookingId(),
+
+                                    passengerRequest.seatId()
+                            )
+                    );
+
+                } catch (Exception ignored) {
+
+                }
+            }
+
+            throw new RuntimeException(
+                    "Booking processing failed",
+                    e
+            );
+        }
+
+
+        return buildBookingResponse(
                 savedBooking
         );
     }
@@ -210,7 +337,7 @@ public class BookingServiceImpl implements BookingService {
                                 "Booking not found with id : " + bookingId
                         ));
 
-        return bookingMapper.toResponse(booking);
+        return buildBookingResponse(booking);
     }
 
     @Override
@@ -218,7 +345,7 @@ public class BookingServiceImpl implements BookingService {
 
         return bookingRepository.findAll()
                 .stream()
-                .map(bookingMapper::toResponse)
+                .map(this::buildBookingResponse)
                 .toList();
     }
 
@@ -227,7 +354,7 @@ public class BookingServiceImpl implements BookingService {
 
         return bookingRepository.findByUserId(userId)
                 .stream()
-                .map(bookingMapper::toResponse)
+                .map(this::buildBookingResponse)
                 .toList();
     }
 
@@ -271,12 +398,17 @@ public class BookingServiceImpl implements BookingService {
             );
         }
 
+        flightFeignClient.increaseAvailableSeats(
+                booking.getFlightId(),
+                booking.getNumberOfPassengers()
+        );
+
         booking.setStatus(BookingStatus.CANCELLED);
 
         Booking updatedBooking =
                 bookingRepository.save(booking);
 
-        return bookingMapper.toResponse(updatedBooking);
+        return buildBookingResponse(updatedBooking);
     }
 
     @Override
@@ -294,7 +426,7 @@ public class BookingServiceImpl implements BookingService {
                                                 + bookingReference
                                 ));
 
-        return bookingMapper.toResponse(
+        return buildBookingResponse(
                 booking
         );
     }

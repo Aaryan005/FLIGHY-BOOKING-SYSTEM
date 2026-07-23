@@ -16,7 +16,8 @@ public record BookingRequest(
         @NotNull(message = "Flight ID is required")
         Long flightId,
 
-        SeatClass seatClass,
+        List<Long> seatIds,
+
 
         @Min(value = 1, message = "At least one passenger is required")
         Integer numberOfPassengers,
@@ -25,8 +26,7 @@ public record BookingRequest(
         @NotEmpty(message = "Passenger list cannot be empty")
         List<PassengerRequest> passengers,
 
-        @Valid
-        @NotEmpty(message = "Service Id cannot be empty")
+
         List<Long> serviceIds
 
 ) {

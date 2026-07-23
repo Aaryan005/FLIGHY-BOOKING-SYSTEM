@@ -1,0 +1,5 @@
+# Created at 2026-07-16T14:54:16.891
+Boot Manifest-JAR contains absolute paths in classpath 'D:\OneDrive - Coforge Limited\Desktop\Training Project\FLIGHY-BOOKING-SYSTEM\Backend\booking-service\target\test-classes'
+Hint: <argLine>-Djdk.net.URLClassPath.disableClassPathURLCheck=true</argLine>
+'other' has different root
+

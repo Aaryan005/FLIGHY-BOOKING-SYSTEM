@@ -46,11 +46,16 @@ public class SeatReservation {
     @Column(nullable = false)
     private LocalDateTime reservationDate;
 
+    private LocalDateTime expiresAt;
+
     @PrePersist
     public void prePersist() {
 
         if (reservationDate == null) {
             reservationDate = LocalDateTime.now();
         }
+
+        expiresAt =
+        reservationDate.plusMinutes(15);
     }
 }

@@ -15,7 +15,12 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 
+import org.springframework.web.multipart.MultipartFile;
 @Service
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
@@ -111,6 +116,75 @@ public class UserServiceImpl implements UserService {
         User updatedUser = userRepository.save(user);
 
         return UserMapper.toResponse(updatedUser);
+    }
+
+
+    @Override
+    public String uploadProfileImage(
+            Long userId,
+            MultipartFile file
+    ) {
+
+        User user =
+                userRepository
+                        .findById(userId)
+                        .orElseThrow(
+                                () -> new RuntimeException(
+                                        "User not found"
+                                )
+                        );
+
+        try {
+
+            String fileName =
+                    "user_" +
+                            userId +
+                            "_" +
+                            System.currentTimeMillis() +
+                            "_" +
+                            file.getOriginalFilename();
+
+            Path uploadPath =
+                    Paths.get(
+                            "uploads/profile-images"
+                    );
+
+            Files.createDirectories(
+                    uploadPath
+            );
+
+            Path filePath =
+                    uploadPath.resolve(
+                            fileName
+                    );
+
+            Files.copy(
+                    file.getInputStream(),
+                    filePath,
+                    StandardCopyOption.REPLACE_EXISTING
+            );
+
+            String imagePath =
+                    "/uploads/profile-images/" +
+                            fileName;
+
+            user.setProfileImage(
+                    imagePath
+            );
+
+            userRepository.save(
+                    user
+            );
+
+            return imagePath;
+
+        } catch (Exception e) {
+
+            throw new RuntimeException(
+                    "Failed to upload image"
+            );
+
+        }
     }
 
 

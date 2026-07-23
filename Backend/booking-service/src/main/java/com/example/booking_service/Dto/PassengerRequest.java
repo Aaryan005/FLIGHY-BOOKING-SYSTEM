@@ -22,7 +22,10 @@ public record PassengerRequest(
 
 
         @NotNull(message = "Seat ID is required")
-        Long seatId
+        Long seatId,
+
+
+        String seatNumber
 
 ) {
 }

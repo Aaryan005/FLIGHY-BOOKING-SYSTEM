@@ -58,6 +58,9 @@ public class User {
     private      LocalDateTime updated_at;
 
 
+    @Column(name = "profile_image")
+    private String profileImage;
+
     @PrePersist
     public void onCreate() {
         created_at = LocalDateTime.now();

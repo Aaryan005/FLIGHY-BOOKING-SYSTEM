@@ -15,7 +15,7 @@ public interface SeatRepository
 
     List<Seat> findByFlightId(Long flightId);
 
-    List<Seat> findByFlightIdAndStatus(
+    List<Seat> findByFlightIdAndSeatStatus(
             Long flightId,
             SeatStatus status
     );
@@ -27,14 +27,15 @@ public interface SeatRepository
 
     boolean existsByFlightId(Long flightId);
 
-    List<Seat> findByFlightIdAndSeatClassAndStatus(
+    List<Seat> findByFlightIdAndSeatClassAndSeatStatus(
             Long flightId,
             SeatClass seatClass,
-            SeatStatus status
+            SeatStatus seatStatus
     );
 
     List<Seat> findByFlightIdAndSeatClass(
             Long flightId,
             SeatClass seatClass
     );
+
 }

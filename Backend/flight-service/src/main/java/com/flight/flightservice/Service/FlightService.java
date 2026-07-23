@@ -5,6 +5,7 @@ import com.flight.flightservice.Dto.FlightRequest;
 import com.flight.flightservice.Dto.FlightResponse;
 import com.flight.flightservice.Entity.FlightStatus;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public interface FlightService {
@@ -19,11 +20,23 @@ public interface FlightService {
 
     void deleteFlight(Long flightId);
 
-    List<FlightResponse> searchFlights(String source,
-                                       String destination);
+    List<FlightResponse> searchFlights(
+            Long sourceAirportId,
+            Long destinationAirportId,
+            LocalDate flightDate
+    );
 
     List<FlightResponse> getFlightsByStatus(FlightStatus status);
 
     FlightResponse getFlightByNumber(String flightNumber);
+
+    void decreaseAvailableSeats(
+            Long flightId,
+            Integer count
+    );
+
+    void increaseAvailableSeats(
+            Long flightId,
+            Integer count);
 
 }

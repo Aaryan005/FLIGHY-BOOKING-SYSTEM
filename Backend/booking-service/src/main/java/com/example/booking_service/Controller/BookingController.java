@@ -12,6 +12,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/bookings")
 @RequiredArgsConstructor
+@CrossOrigin(origins = "http://localhost:5173")
 public class BookingController {
 
     private final BookingService bookingService;
@@ -58,4 +59,5 @@ public class BookingController {
                 bookingReference
         );
     }
+
 }

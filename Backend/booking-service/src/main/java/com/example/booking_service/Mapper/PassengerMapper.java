@@ -18,11 +18,21 @@ public class PassengerMapper {
         passenger.setAge(request.age());
         passenger.setGender(request.gender());
         passenger.setSeatId(request.seatId());
+        passenger.setSeatNumber(request.seatNumber());
 
         return passenger;
     }
 
-    public PassengerResponse toResponse(Passenger passenger) {
+    public PassengerResponse toResponse(
+            Passenger passenger
+    ) {
+
+        System.out.println(
+                "Passenger = "
+                        + passenger.getFirstName()
+                        + " Seat Number = "
+                        + passenger.getSeatNumber()
+        );
 
         return new PassengerResponse(
                 passenger.getPassengerId(),
@@ -30,7 +40,8 @@ public class PassengerMapper {
                 passenger.getLastName(),
                 passenger.getAge(),
                 passenger.getGender(),
-                passenger.getSeatId()
+                passenger.getSeatId(),
+                passenger.getSeatNumber()
         );
     }
 }

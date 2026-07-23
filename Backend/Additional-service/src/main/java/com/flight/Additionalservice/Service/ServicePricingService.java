@@ -15,8 +15,10 @@ public interface ServicePricingService {
     ServicePricing getPricingByServiceCode(
             ServiceCode serviceCode);
 
-    ServicePricing updatePrice(
-            ServiceCode serviceCode,
-            BigDecimal price
+    void deletePricing(Long id);
+
+    ServicePricing updatePricing(
+            Long id,
+            ServicePricing servicePricing
     );
 }

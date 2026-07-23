@@ -32,16 +32,6 @@ public class GlobalExceptionHandler {
         );
     }
 
-    @ExceptionHandler(FareCalendarNotFoundException.class)
-    public ResponseEntity<String> handleFareCalendarNotFoundException(
-            FareCalendarNotFoundException ex) {
-
-        return new ResponseEntity<>(
-                ex.getMessage(),
-                HttpStatus.NOT_FOUND
-        );
-    }
-
     @ExceptionHandler(AirportDeletionException.class)
     public ResponseEntity<String> handleAirportDeletionException(
             AirportDeletionException ex) {

@@ -9,6 +9,8 @@ import com.flight.SeatService.Entity.SeatStatus;
 import com.flight.SeatService.Entity.SeatType;
 import org.springframework.stereotype.Component;
 
+import java.math.BigDecimal;
+
 @Component
 public class SeatMapper {
 
@@ -16,7 +18,8 @@ public class SeatMapper {
             Long flightId,
             String seatNumber,
             SeatClass seatClass,
-            SeatType seatType
+            SeatType seatType,
+            BigDecimal seatPrice
     ) {
 
         Seat seat = new Seat();
@@ -25,7 +28,8 @@ public class SeatMapper {
         seat.setSeatNumber(seatNumber);
         seat.setSeatClass(seatClass);
         seat.setSeatType(seatType);
-        seat.setStatus(SeatStatus.AVAILABLE);
+        seat.setSeatStatus(SeatStatus.AVAILABLE);
+        seat.setSeatPrice(seatPrice);
 
         return seat;
     }
@@ -40,7 +44,8 @@ public class SeatMapper {
                 seat.getSeatNumber(),
                 seat.getSeatType(),
                 seat.getSeatClass(),
-                seat.getStatus()
+                seat.getSeatStatus(),
+                seat.getSeatPrice()
         );
     }
 }

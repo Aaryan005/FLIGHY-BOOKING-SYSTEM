@@ -28,6 +28,15 @@ public class Booking {
     @Column(nullable = false)
     private Long flightId;
 
+    @ElementCollection
+    @CollectionTable(
+            name = "booking_seats",
+            joinColumns =
+            @JoinColumn(name = "booking_id")
+    )
+    @Column(name = "seat_id")
+    private List<Long> seatIds;
+
     @Column(nullable = false)
     private Integer numberOfPassengers;
 

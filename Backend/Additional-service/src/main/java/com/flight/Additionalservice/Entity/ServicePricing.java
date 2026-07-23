@@ -7,7 +7,6 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.math.BigDecimal;
-
 @Entity
 @Table(name = "service_pricing")
 @Getter
@@ -23,5 +22,11 @@ public class ServicePricing {
     @Enumerated(EnumType.STRING)
     private ServiceCode serviceCode;
 
+    private String serviceName;
+
+    private String description;
+
     private BigDecimal price;
+
+    private Boolean active = true;
 }

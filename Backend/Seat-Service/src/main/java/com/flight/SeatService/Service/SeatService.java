@@ -23,4 +23,6 @@ public interface SeatService {
 
 
 	SeatClassSummaryResponse getSeatClassSummary(Long flightId);
+
+    SeatResponse confirmSeatBooking(Long seatId);
 }

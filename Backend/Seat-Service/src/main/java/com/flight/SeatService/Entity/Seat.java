@@ -10,6 +10,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
+
 @Entity
 @Table(
         name = "seats",
@@ -48,13 +50,16 @@ public class Seat {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private SeatStatus status;
+    private SeatStatus seatStatus;
+
+    @Column(nullable = false)
+    private BigDecimal seatPrice;
 
     @PrePersist
     public void prePersist() {
 
-        if (status == null) {
-            status = SeatStatus.AVAILABLE;
+        if (seatStatus == null) {
+            seatStatus = SeatStatus.AVAILABLE;
         }
     }
 }

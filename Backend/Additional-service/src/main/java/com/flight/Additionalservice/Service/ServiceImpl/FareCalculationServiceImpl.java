@@ -24,64 +24,80 @@ public class FareCalculationServiceImpl
 
     @Override
     public FareResponse calculateFare(FareRequest request) {
+        System.out.println(
+                "Service IDs = " + request.serviceIds()
+        );
 
         FlightResponse flight =
                 flightClient.getFlightById(
                         request.flightId()
                 );
 
-        AirportResponse sourceAirport =
-                flightClient.getAirportByCode(
-                        flight.sourceAirportCode()
-                );
-
-        AirportResponse destinationAirport =
-                flightClient.getAirportByCode(
-                        flight.destinationAirportCode()
-                );
-
         SeatResponse seat =
                 seatClient.getSeatById(
                         request.seatId()
                 );
+        BigDecimal seatPrice =
+                seat.seatPrice();
 
         BigDecimal additionalServiceCharge =
-            BigDecimal.ZERO;
+                BigDecimal.ZERO;
 
-        for (Long serviceId :
-                request.serviceIds()) {
+        if (request.serviceIds() != null) {
 
-            ServicePricing pricing =
-                    servicePricingRepository
-                            .findById(serviceId)
-                            .orElseThrow(() ->
-                                    new ResourceNotFoundException(
-                                            "Service not found : "
-                                                    + serviceId));
+            for (Long serviceId :
+                    request.serviceIds()) {
+
+                ServicePricing pricing =
+                        servicePricingRepository
+                                .findById(serviceId)
+                                .orElseThrow(() ->
+                                        new ResourceNotFoundException(
+                                                "Service not found : "
+                                                        + serviceId));
 
                 additionalServiceCharge =
-                    additionalServiceCharge.add(
-                            pricing.getPrice()
-                    );
+                        additionalServiceCharge.add(
+                                pricing.getPrice()
+                        );
+            }
         }
 
-        BigDecimal baseFare =
-                flight.price();
+    /*
+        TEMP FIX
+
+        Airport Service was moved to
+        Master Service.
+
+        Until Master Service integration
+        is completed use ZERO charges.
+     */
 
         BigDecimal sourceAirportCharge =
-                sourceAirport.airportCharge();
+                BigDecimal.ZERO;
 
         BigDecimal destinationAirportCharge =
-                destinationAirport.airportCharge();
+                BigDecimal.ZERO;
+
+        BigDecimal baseFare =
+                flight.baseFare();
+
+        if (baseFare == null) {
+
+            throw new RuntimeException(
+                    "Flight base fare is null for flight "
+                            + request.flightId()
+            );
+        }
 
         BigDecimal subtotal =
                 baseFare
+                        .add(seatPrice)
                         .add(sourceAirportCharge)
                         .add(destinationAirportCharge)
                         .add(additionalServiceCharge);
 
         BigDecimal gstRate;
-
 
         switch (seat.seatClass()) {
 
@@ -100,7 +116,7 @@ public class FareCalculationServiceImpl
         }
 
         BigDecimal gst =
-                baseFare.multiply(gstRate);
+                subtotal.multiply(gstRate);
 
         BigDecimal totalFare =
                 subtotal.add(gst);

@@ -5,6 +5,8 @@ import com.flight.SeatService.Entity.SeatClass;
 import com.flight.SeatService.Entity.SeatStatus;
 import com.flight.SeatService.Entity.SeatType;
 
+import java.math.BigDecimal;
+
 public record SeatResponse(
 
         Long seatId,
@@ -17,7 +19,9 @@ public record SeatResponse(
 
         SeatClass seatClass,
 
-        SeatStatus status
+        SeatStatus seatStatus,
+
+        BigDecimal seatPrice
 
 ) {
 }

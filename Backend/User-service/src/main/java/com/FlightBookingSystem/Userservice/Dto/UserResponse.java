@@ -20,7 +20,9 @@ public record UserResponse(
 
         Integer age,
 
-        Gender gender
+        Gender gender,
+
+        String profileImage
 ){
 
 }

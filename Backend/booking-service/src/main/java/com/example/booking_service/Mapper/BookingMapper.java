@@ -2,6 +2,7 @@ package com.example.booking_service.Mapper;
 
 import com.example.booking_service.Dto.BookingRequest;
 import com.example.booking_service.Dto.BookingResponse;
+import com.example.booking_service.Dto.PassengerRequest;
 import com.example.booking_service.Dto.PassengerResponse;
 import com.example.booking_service.Entity.Booking;
 import com.example.booking_service.Entity.BookingStatus;
@@ -30,6 +31,13 @@ public class BookingMapper {
 
         booking.setFlightId(request.flightId());
 
+        booking.setSeatIds(
+                request.passengers()
+                        .stream()
+                        .map(PassengerRequest::seatId)
+                        .toList()
+        );
+
         booking.setNumberOfPassengers(
                 request.passengers().size());
 
@@ -38,30 +46,5 @@ public class BookingMapper {
         booking.setStatus(BookingStatus.PENDING);
 
         return booking;
-    }
-
-    public BookingResponse toResponse(Booking booking) {
-
-        List<PassengerResponse> passengers =
-                booking.getPassengers()
-                        .stream()
-                        .map(passengerMapper::toResponse)
-                        .toList();
-
-        return new BookingResponse(
-                booking.getBookingId(),
-                booking.getBookingReference(),
-                booking.getUserId(),
-                booking.getFlightId(),
-                booking.getNumberOfPassengers(),
-                booking.getBookingDate(),
-                booking.getBaseFare(),
-                booking.getGstAmount(),
-                booking.getTotalAmount(),
-                booking.getStatus(),
-                passengers,
-                booking.getCreatedAt(),
-                booking.getUpdatedAt()
-        );
     }
 }

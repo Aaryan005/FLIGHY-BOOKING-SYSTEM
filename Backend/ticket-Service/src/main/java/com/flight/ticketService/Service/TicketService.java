@@ -21,4 +21,8 @@ public interface TicketService {
             Long ticketId
     );
     TicketResponse getTicketByPnr(String pnr);
+
+    byte[] generateTicketPdf(
+            Long bookingId
+    );
 }

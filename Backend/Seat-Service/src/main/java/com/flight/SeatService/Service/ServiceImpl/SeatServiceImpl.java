@@ -14,6 +14,8 @@ import com.flight.SeatService.Exception.SeatReservationNotFoundException;
 import com.flight.SeatService.Repository.SeatRepository;
 import com.flight.SeatService.Repository.SeatReservationRepository;
 import com.flight.SeatService.Service.SeatService;
+
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
@@ -58,7 +60,7 @@ public class SeatServiceImpl implements SeatService {
 	@Override
 	public List<SeatResponse> getAvailableSeats(Long flightId) {
 		return seatRepository
-			.findByFlightIdAndStatus(flightId, SeatStatus.AVAILABLE)
+			.findByFlightIdAndSeatStatus(flightId, SeatStatus.AVAILABLE)
 			.stream()
 			.map(seatMapper::toResponse)
 			.toList();
@@ -79,11 +81,11 @@ public class SeatServiceImpl implements SeatService {
 			.findById(request.seatId())
 			.orElseThrow(() -> new SeatNotFoundException("Seat not found"));
 
-		if (seat.getStatus() != SeatStatus.AVAILABLE) {
+		if (seat.getSeatStatus() != SeatStatus.AVAILABLE) {
 			throw new SeatAlreadyBookedException("Seat already booked");
 		}
 
-		seat.setStatus(SeatStatus.BOOKED);
+		seat.setSeatStatus(SeatStatus.RESERVED);
 
 		seatRepository.save(seat);
 
@@ -112,7 +114,7 @@ public class SeatServiceImpl implements SeatService {
 			.findById(reservation.getSeatId())
 			.orElseThrow(() -> new SeatNotFoundException("Seat not found"));
 
-		seat.setStatus(SeatStatus.AVAILABLE);
+		seat.setSeatStatus(SeatStatus.AVAILABLE);
 
 		seatRepository.save(seat);
 
@@ -123,8 +125,34 @@ public class SeatServiceImpl implements SeatService {
 
 	private void createSeats(List<Seat> seats, Long flightId, Integer count, String prefix, SeatClass seatClass) {
 		for (int i = 1; i <= count; i++) {
-			Seat seat = seatMapper.toEntity(flightId, prefix + i, seatClass, determineSeatType(i));
+            BigDecimal seatPrice;
 
+            switch (seatClass) {
+
+                case FIRST_CLASS ->
+                        seatPrice =
+                                new BigDecimal("7000");
+
+                case BUSINESS ->
+                        seatPrice =
+                                new BigDecimal("3000");
+
+                case PREMIUM_ECONOMY ->
+                        seatPrice =
+                                new BigDecimal("1000");
+
+                default ->
+                        seatPrice =
+                                BigDecimal.ZERO;
+            }
+
+            Seat seat = seatMapper.toEntity(
+                    flightId,
+                    prefix + i,
+                    seatClass,
+                    determineSeatType(i),
+                    seatPrice
+            );
 			seats.add(seat);
 		}
 	}
@@ -146,7 +174,7 @@ public class SeatServiceImpl implements SeatService {
 	@Override
 	public List<SeatResponse> getAvailableSeatsByClass(Long flightId, SeatClass seatClass) {
 		return seatRepository
-			.findByFlightIdAndSeatClassAndStatus(flightId, seatClass, SeatStatus.AVAILABLE)
+			.findByFlightIdAndSeatClassAndSeatStatus(flightId, seatClass, SeatStatus.AVAILABLE)
 			.stream()
 			.map(seatMapper::toResponse)
 			.toList();
@@ -160,32 +188,54 @@ public class SeatServiceImpl implements SeatService {
 				SeatClass.ECONOMY,
 				seatRepository.findByFlightIdAndSeatClass(flightId, SeatClass.ECONOMY).size(),
 				seatRepository
-					.findByFlightIdAndSeatClassAndStatus(flightId, SeatClass.ECONOMY, SeatStatus.AVAILABLE)
+					.findByFlightIdAndSeatClassAndSeatStatus(flightId, SeatClass.ECONOMY, SeatStatus.AVAILABLE)
 					.size()
 			),
 			new ClassAvailabilityResponse(
 				SeatClass.PREMIUM_ECONOMY,
 				seatRepository.findByFlightIdAndSeatClass(flightId, SeatClass.PREMIUM_ECONOMY).size(),
 				seatRepository
-					.findByFlightIdAndSeatClassAndStatus(flightId, SeatClass.PREMIUM_ECONOMY, SeatStatus.AVAILABLE)
+					.findByFlightIdAndSeatClassAndSeatStatus(flightId, SeatClass.PREMIUM_ECONOMY, SeatStatus.AVAILABLE)
 					.size()
 			),
 			new ClassAvailabilityResponse(
 				SeatClass.BUSINESS,
 				seatRepository.findByFlightIdAndSeatClass(flightId, SeatClass.BUSINESS).size(),
 				seatRepository
-					.findByFlightIdAndSeatClassAndStatus(flightId, SeatClass.BUSINESS, SeatStatus.AVAILABLE)
+					.findByFlightIdAndSeatClassAndSeatStatus(flightId, SeatClass.BUSINESS, SeatStatus.AVAILABLE)
 					.size()
 			),
 			new ClassAvailabilityResponse(
 				SeatClass.FIRST_CLASS,
 				seatRepository.findByFlightIdAndSeatClass(flightId, SeatClass.FIRST_CLASS).size(),
 				seatRepository
-					.findByFlightIdAndSeatClassAndStatus(flightId, SeatClass.FIRST_CLASS, SeatStatus.AVAILABLE)
+					.findByFlightIdAndSeatClassAndSeatStatus(flightId, SeatClass.FIRST_CLASS, SeatStatus.AVAILABLE)
 					.size()
 			)
 		);
 
 		return new SeatClassSummaryResponse(classes);
 	}
+
+    @Override
+    public SeatResponse confirmSeatBooking(
+            Long seatId
+    ) {
+
+        Seat seat = seatRepository
+                .findById(seatId)
+                .orElseThrow(
+                        () -> new SeatNotFoundException(
+                                "Seat not found"
+                        )
+                );
+
+        seat.setSeatStatus(
+                SeatStatus.BOOKED
+        );
+
+        seatRepository.save(seat);
+
+        return seatMapper.toResponse(seat);
+    }
 }

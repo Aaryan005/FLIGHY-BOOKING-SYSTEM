@@ -1,6 +1,5 @@
 package com.flight.Additionalservice.Client;
 
-
 import com.flight.Additionalservice.Dto.AirportResponse;
 import com.flight.Additionalservice.Dto.FlightResponse;
 import org.springframework.cloud.openfeign.FeignClient;

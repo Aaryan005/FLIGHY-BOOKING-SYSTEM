@@ -9,7 +9,8 @@ public record PassengerResponse(
         String lastName,
         Integer age,
         Gender gender,
-        Long seatId
+        Long seatId,
+        String seatNumber
 
 ) {
 }

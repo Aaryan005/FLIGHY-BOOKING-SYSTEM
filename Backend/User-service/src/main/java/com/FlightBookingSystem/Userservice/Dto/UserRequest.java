@@ -28,7 +28,9 @@ public record UserRequest(
         Integer age,
 
         @NotNull(message = "Gender is required")
-        Gender gender
+        Gender gender,
+
+        String profileImage
 
 ) {
 }

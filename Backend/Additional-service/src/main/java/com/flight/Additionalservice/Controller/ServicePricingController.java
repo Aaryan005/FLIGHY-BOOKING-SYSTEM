@@ -7,9 +7,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.math.BigDecimal;
 import java.util.List;
 
+@CrossOrigin(origins = "http://localhost:5173")
 @RestController
 @RequestMapping("/api/pricing")
 @RequiredArgsConstructor
@@ -29,8 +29,7 @@ public class ServicePricingController {
     }
 
     @GetMapping
-    public ResponseEntity<List<ServicePricing>>
-    getAllPricing() {
+    public ResponseEntity<List<ServicePricing>> getAllPricing() {
 
         return ResponseEntity.ok(
                 servicePricingService.getAllPricing()
@@ -38,8 +37,7 @@ public class ServicePricingController {
     }
 
     @GetMapping("/{serviceCode}")
-    public ResponseEntity<ServicePricing>
-    getPricingByServiceCode(
+    public ResponseEntity<ServicePricing> getPricingByServiceCode(
             @PathVariable ServiceCode serviceCode) {
 
         return ResponseEntity.ok(
@@ -49,17 +47,27 @@ public class ServicePricingController {
         );
     }
 
-    @PutMapping("/{serviceCode}")
-    public ResponseEntity<ServicePricing>
-    updatePrice(
-            @PathVariable ServiceCode serviceCode,
-            @RequestParam BigDecimal price) {
+    @PutMapping("/{id}")
+    public ResponseEntity<ServicePricing> updatePricing(
+            @PathVariable Long id,
+            @RequestBody ServicePricing servicePricing) {
 
         return ResponseEntity.ok(
-                servicePricingService.updatePrice(
-                        serviceCode,
-                        price
+                servicePricingService.updatePricing(
+                        id,
+                        servicePricing
                 )
+        );
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deletePricing(
+            @PathVariable Long id) {
+
+        servicePricingService.deletePricing(id);
+
+        return ResponseEntity.ok(
+                "Service deleted successfully"
         );
     }
 }

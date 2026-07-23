@@ -43,19 +43,7 @@ public class GlobalExceptionHandler {
                         HttpStatus.NOT_FOUND)
                 .body(ex.getMessage());
     }
-
-    @ExceptionHandler(
-            AirportChargeNotFoundException.class
-    )
-    public ResponseEntity<String>
-    handleAirportChargeNotFoundException(
-            AirportChargeNotFoundException ex) {
-
-        return ResponseEntity.status(
-                        HttpStatus.NOT_FOUND)
-                .body(ex.getMessage());
-    }
-
+    
     @ExceptionHandler(Exception.class)
     public ResponseEntity<String>
     handleException(Exception ex) {

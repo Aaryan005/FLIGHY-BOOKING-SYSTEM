@@ -3,10 +3,12 @@ package com.flight.flightservice.Controller;
 import com.flight.flightservice.Dto.FlightRequest;
 import com.flight.flightservice.Dto.FlightResponse;
 import com.flight.flightservice.Entity.FlightStatus;
+import com.flight.flightservice.Service.FlightGenerationService;
 import com.flight.flightservice.Service.FlightService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @CrossOrigin(origins = "http://localhost:5173")
@@ -16,6 +18,7 @@ import java.util.List;
 public class FlightController {
 
     private final FlightService flightService;
+    private final FlightGenerationService flightGenerationService;
 
     @PostMapping
     public FlightResponse addFlight(
@@ -66,14 +69,51 @@ public class FlightController {
         return flightService.getFlightsByStatus(status);
     }
 
+    @PostMapping("/generate")
+    public String generateFlights() {
+
+        flightGenerationService.generateFlights();
+
+        return "Flights generated successfully";
+    }
+
+    @PutMapping("/decrease-seats/{flightId}/{count}")
+    public void decreaseAvailableSeats(
+            @PathVariable Long flightId,
+            @PathVariable Integer count) {
+
+        flightService.decreaseAvailableSeats(
+                flightId,
+                count
+        );
+    }
+
+    @PutMapping("/increase-seats/{flightId}/{count}")
+    public void increaseAvailableSeats(
+            @PathVariable Long flightId,
+            @PathVariable Integer count) {
+
+        flightService.increaseAvailableSeats(
+                flightId,
+                count
+        );
+    }
+
     @GetMapping("/search")
     public List<FlightResponse> searchFlights(
-            @RequestParam String source,
-            @RequestParam String destination) {
+
+            @RequestParam Long sourceAirportId,
+
+            @RequestParam Long destinationAirportId,
+
+            @RequestParam LocalDate flightDate
+
+    ) {
 
         return flightService.searchFlights(
-                source,
-                destination
+                sourceAirportId,
+                destinationAirportId,
+                flightDate
         );
     }
 }

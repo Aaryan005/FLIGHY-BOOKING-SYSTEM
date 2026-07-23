@@ -9,6 +9,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 @CrossOrigin(origins = "http://localhost:5173")
 @RestController
@@ -53,6 +54,20 @@ public class UserController {
 
         return ResponseEntity.ok(
                 userService.getProfile(id)
+        );
+    }
+
+    @PostMapping("/{userId}/profile-image")
+    public ResponseEntity<String> uploadProfileImage(
+            @PathVariable Long userId,
+            @RequestParam("file") MultipartFile file
+    ) {
+
+        return ResponseEntity.ok(
+                userService.uploadProfileImage(
+                        userId,
+                        file
+                )
         );
     }
 }

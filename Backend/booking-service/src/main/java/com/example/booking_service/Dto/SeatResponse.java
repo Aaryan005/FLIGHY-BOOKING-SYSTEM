@@ -3,19 +3,23 @@ package com.example.booking_service.Dto;
 import com.example.booking_service.Entity.SeatClass;
 import com.example.booking_service.Entity.SeatStatus;
 
+import java.math.BigDecimal;
+
 public record SeatResponse(
 
         Long seatId,
 
         Long flightId,
 
-        Long seatNumber,
+        String seatNumber,
 
         String seatType,
 
         SeatClass seatClass,
 
-        SeatStatus status
+        SeatStatus seatStatus,
+
+        BigDecimal seatPrice
 
 ) {
 }

@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 )
 public interface UserFeignClient {
 
-    @GetMapping("/users/{id}")
+    @GetMapping("api/users/{id}")
     UserResponse getUserById(
             @PathVariable("id") Long userId
     );

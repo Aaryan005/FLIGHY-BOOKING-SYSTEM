@@ -31,6 +31,8 @@ public class Passenger {
     @Column(nullable = false)
     private Long seatId;
 
+    private String seatNumber;
+
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "booking_id")

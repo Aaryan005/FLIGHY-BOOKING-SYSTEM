@@ -4,6 +4,7 @@ package com.flight.SeatService.Controller;
 
 import com.flight.SeatService.DTO.*;
 import com.flight.SeatService.Entity.SeatClass;
+import com.flight.SeatService.Service.SeatGenerationService;
 import com.flight.SeatService.Service.SeatService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -11,12 +12,14 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@CrossOrigin(origins = "http://localhost:5173")
 @RestController
 @RequestMapping("/api/seats")
 @RequiredArgsConstructor
 public class SeatController {
 
     private final SeatService seatService;
+    private final SeatGenerationService seatGenerationService;
 
     @PostMapping("/create")
     public String createSeatsForFlight(
@@ -82,4 +85,31 @@ public class SeatController {
                 flightId
         );
     }
+
+
+    @PutMapping("/{seatId}/confirm")
+    public SeatResponse confirmSeatBooking(
+            @PathVariable Long seatId
+    ) {
+
+        return seatService
+                .confirmSeatBooking(
+                        seatId
+                );
+    }
+
+
+
+
+        @PostMapping("/generate/{flightId}")
+        public String generateSeats(
+                @PathVariable Long flightId) {
+
+            seatGenerationService.generateSeats(flightId);
+
+            return "Seats generated successfully";
+        }
+
+
+
 }

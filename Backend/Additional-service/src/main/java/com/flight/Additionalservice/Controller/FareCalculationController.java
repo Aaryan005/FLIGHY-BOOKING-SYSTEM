@@ -6,7 +6,7 @@ import com.flight.Additionalservice.Dto.FareResponse;
 import com.flight.Additionalservice.Service.FareCalculationService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
-
+@CrossOrigin(origins = "http://localhost:5173")
 @RestController
 @RequestMapping("/api/fare")
 @RequiredArgsConstructor

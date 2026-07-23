@@ -17,17 +17,4 @@ public class TicketMapper {
 
         return ticket;
     }
-
-
-    public TicketResponse toResponse(Ticket ticket) {
-
-        return new TicketResponse(
-                ticket.getTicketId(),
-                ticket.getBookingId(),
-                ticket.getPnrNumber(),
-                ticket.getTicketStatus(),
-                ticket.getIssueDate(),
-                ticket.getTotalFare()
-        );
-    }
 }

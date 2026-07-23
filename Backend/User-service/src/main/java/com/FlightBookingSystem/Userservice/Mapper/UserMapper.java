@@ -31,7 +31,8 @@ public class UserMapper {
                 user.getEmail(),
                 user.getPhone(),
                 user.getAge(),
-                user.getGender()
+                user.getGender(),
+                user.getProfileImage()
         );
     }
 }
