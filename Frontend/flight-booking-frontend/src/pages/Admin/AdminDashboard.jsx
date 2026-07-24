@@ -23,6 +23,9 @@ import { getAllBookings } from "../../api/bookingApi";
 
 function AdminDashboard() {
   const navigate = useNavigate();
+  const [bookingData, setBookingData] =
+  useState([]);
+
 
   const [stats, setStats] = useState({
     airports: 0,
@@ -33,78 +36,106 @@ function AdminDashboard() {
 
   const [recentFlights, setRecentFlights] = useState([]);
 
-  const bookingData = [
-    { month: "Jan", bookings: 20 },
-    { month: "Feb", bookings: 45 },
-    { month: "Mar", bookings: 60 },
-    { month: "Apr", bookings: 40 },
-    { month: "May", bookings: 85 },
-    { month: "Jun", bookings: 110 },
-  ];
+useEffect(() => {
+  const loadDashboard = async () => {
+    try {
+      const airports = await getAllAirports();
 
-  useEffect(() => {
-    const loadDashboard = async () => {
+      const flights = await getAllFlights();
+
+      let bookings = [];
+
       try {
-        const airportsResponse =
-          await getAllAirports();
+        const bookingsResponse =
+          await getAllBookings();
 
-        const flightsResponse =
-          await getAllFlights();
-
-        let bookings = [];
-
-        try {
-          const bookingsResponse =
-            await getAllBookings();
-
-          bookings =
-            bookingsResponse.data || [];
-        } catch (error) {
-          console.error(
-            "Booking API Error:",
-            error
-          );
-        }
-
-        const revenue = bookings.reduce(
-          (sum, booking) =>
-            sum +
-            Number(
-              booking.totalAmount || 0
-            ),
-          0
-        );
-
-        setStats({
-          airports:
-            airportsResponse.data?.length || 0,
-
-          flights:
-            flightsResponse.data?.length || 0,
-
-          bookings:
-            bookings.length,
-
-          revenue,
-        });
-
-        setRecentFlights(
-          flightsResponse.data?.slice(
-            0,
-            5
-          ) || []
-        );
-
+        bookings =
+          bookingsResponse?.data || [];
       } catch (error) {
         console.error(
-          "Dashboard Error:",
+          "Booking API Error:",
           error
         );
       }
-    };
 
-    loadDashboard();
-  }, []);
+      const revenue = bookings.reduce(
+        (sum, booking) =>
+          sum +
+          Number(
+            booking.totalAmount || 0
+          ),
+        0
+      );
+
+      setStats({
+        airports: airports?.length || 0,
+
+        flights: flights?.length || 0,
+
+        bookings: bookings?.length || 0,
+
+        revenue,
+      });
+
+      const latestFlights =
+        [...(flights || [])]
+          .sort(
+            (a, b) =>
+              b.flightId -
+              a.flightId
+          )
+          .slice(0, 5);
+
+      setRecentFlights(latestFlights);
+
+      const monthlyBookings = {};
+
+      bookings.forEach((booking) => {
+        const date = new Date(
+          booking.bookingDate ||
+          booking.createdAt
+        );
+
+        if (isNaN(date)) return;
+
+        const month =
+          date.toLocaleString(
+            "default",
+            {
+              month: "short",
+            }
+          );
+
+        monthlyBookings[month] =
+          (monthlyBookings[
+            month
+          ] || 0) + 1;
+      });
+
+      const chartData =
+        Object.keys(
+          monthlyBookings
+        ).map((month) => ({
+          month,
+          bookings:
+            monthlyBookings[
+              month
+            ],
+        }));
+
+      setBookingData(chartData);
+
+    } catch (error) {
+      console.error(
+        "Dashboard Error:",
+        error
+      );
+    }
+  };
+
+  loadDashboard();
+}, []);
+
 
   return (
     <div className="min-h-screen bg-[#FCFAFF]">
@@ -115,7 +146,17 @@ function AdminDashboard() {
 
         <div className="mb-8">
 
-          <h1 className="text-4xl font-bold text-[#2D2D44]">
+          <h1
+  className="
+    text-5xl
+    font-bold
+    bg-gradient-to-r
+    from-[#7E57C2]
+    to-[#5E35B1]
+    bg-clip-text
+    text-transparent
+  "
+>
             Dashboard
           </h1>
 
@@ -124,12 +165,48 @@ function AdminDashboard() {
           </p>
 
         </div>
+        <div
+  className="
+    mb-8
+    rounded-[32px]
+    p-8
+    bg-gradient-to-r
+    from-[#7E57C2]
+    via-[#6C4BC4]
+    to-[#5E35B1]
+    text-white
+    shadow-xl
+  "
+>
+  <h2 className="text-3xl font-bold">
+    SkyWay Administration Center
+  </h2>
+
+  <p className="mt-2 text-white/80">
+    Monitor airports, flights,
+    bookings and revenue
+    across the platform.
+  </p>
+</div>
 
         {/* KPI CARDS */}
 
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
 
-          <div className="bg-white border border-[#E9E5F5] rounded-3xl p-6 shadow-sm">
+          <div
+  className="
+    bg-white
+    border
+    border-[#E9E5F5]
+    rounded-3xl
+    p-6
+    shadow-sm
+    hover:shadow-xl
+    hover:-translate-y-1
+    transition-all
+    duration-300
+  "
+>
 
             <div className="flex items-center justify-between">
 
@@ -235,34 +312,45 @@ function AdminDashboard() {
 
         <div className="bg-white border border-[#E9E5F5] rounded-3xl shadow-sm mt-8 p-6">
 
-          <h2 className="text-xl font-bold text-[#2D2D44] mb-6">
-            Booking Analytics
-          </h2>
+  <h2 className="text-xl font-bold text-[#2D2D44] mb-6">
+    Booking Analytics
+  </h2>
 
-          <ResponsiveContainer
-            width="100%"
-            height={300}
-          >
-            <AreaChart data={bookingData}>
+  {bookingData.length > 0 ? (
+    <ResponsiveContainer
+      width="100%"
+      height={300}
+    >
+      <AreaChart data={bookingData}>
+        <XAxis dataKey="month" />
 
-              <XAxis dataKey="month" />
+        <YAxis />
 
-              <YAxis />
+        <Tooltip />
 
-              <Tooltip />
+        <Area
+          type="monotone"
+          dataKey="bookings"
+          stroke="#7E57C2"
+          fill="#B39DDB"
+        />
+      </AreaChart>
+    </ResponsiveContainer>
+  ) : (
+    <div
+      className="
+        h-[300px]
+        flex
+        items-center
+        justify-center
+        text-gray-500
+      "
+    >
+      No Booking Data Available
+    </div>
+  )}
 
-              <Area
-                type="monotone"
-                dataKey="bookings"
-                stroke="#7E57C2"
-                fill="#B39DDB"
-              />
-
-            </AreaChart>
-          </ResponsiveContainer>
-
-        </div>
-
+</div>
         {/* QUICK ACTIONS */}
 
         <div className="grid md:grid-cols-3 gap-6 mt-8">
@@ -360,20 +448,27 @@ function AdminDashboard() {
             <thead>
 
               <tr className="bg-[#F3EEFF]">
+  <th className="p-3 text-left">
+    Flight Number
+  </th>
 
-                <th className="p-3 text-left">
-                  Flight Number
-                </th>
+  <th className="p-3 text-left">
+    Airline
+  </th>
 
-                <th className="p-3 text-left">
-                  Airline
-                </th>
+  <th className="p-3 text-left">
+    Date
+  </th>
 
-                <th className="p-3 text-left">
-                  Status
-                </th>
+  <th className="p-3 text-left">
+    Time
+  </th>
 
-              </tr>
+  <th className="p-3 text-left">
+    Status
+  </th>
+</tr>
+
 
             </thead>
 
@@ -385,31 +480,57 @@ function AdminDashboard() {
                   (flight) => (
 
                     <tr
-                      key={flight.flightId}
-                      className="
-                        border-b
-                        border-[#E9E5F5]
-                        hover:bg-[#F8F4FF]
-                        transition
-                      "
-                    >
+  key={flight.flightId}
+>
+  
+  <td className="p-3 font-medium text-[#7E57C2]">
+    {flight.flightNumber}
+  </td>
 
-                      <td className="p-3 font-medium text-[#7E57C2]">
-                        {flight.flightNumber}
-                      </td>
+  <td className="p-3">
+  {flight.airline}
+</td>
 
-                      <td className="p-3">
-                        {flight.airline}
-                      </td>
+<td className="p-3">
+  {new Date(
+    flight.flightDate
+  ).toLocaleDateString("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  })}
+</td>
 
-                      <td className="p-3">
+<td className="p-3">
+  {new Date(
+    flight.departureTime
+  ).toLocaleTimeString("en-IN", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+  })}
+</td>
 
-                        <span className="px-3 py-1 rounded-full bg-green-100 text-green-700 text-sm">
-                          {flight.status}
-                        </span>
-
-                      </td>
-
+<td className="p-3">
+  <span
+    className={`
+      px-3
+      py-1
+      rounded-full
+      text-xs
+      font-semibold
+      ${
+        flight.status === "SCHEDULED"
+          ? "bg-green-100 text-green-700"
+          : flight.status === "CANCELLED"
+          ? "bg-red-100 text-red-700"
+          : "bg-yellow-100 text-yellow-700"
+      }
+    `}
+  >
+    {flight.status}
+  </span>
+</td>
                     </tr>
 
                   )
@@ -420,7 +541,7 @@ function AdminDashboard() {
                 <tr>
 
                   <td
-                    colSpan="3"
+                    colSpan="5"
                     className="
                       text-center
                       p-8

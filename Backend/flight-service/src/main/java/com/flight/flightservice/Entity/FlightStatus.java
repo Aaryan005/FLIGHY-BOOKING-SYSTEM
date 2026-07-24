@@ -10,5 +10,7 @@ public enum FlightStatus {
 
     ARRIVED,
 
-    CANCELLED
+    CANCELLED,
+
+    COMPLETED
 }

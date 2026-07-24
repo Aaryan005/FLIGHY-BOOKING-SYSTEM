@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
 import {
   FaPlaneDeparture,
-  FaUserCircle,
+
 } from "react-icons/fa";
 
 function Navbar() {
@@ -12,8 +12,7 @@ function Navbar() {
   );
 
   const handleLogout = () => {
-    localStorage.removeItem("user");
-    localStorage.removeItem("userId");
+    localStorage.clear();
 
     navigate("/login", {
       replace: true,
@@ -26,10 +25,12 @@ function Navbar() {
         sticky
         top-0
         z-50
-        bg-white/80
+        bg-white/70
+shadow-sm
         backdrop-blur-lg
         border-b
         border-[#E9E5F5]
+        backdrop-saturate-150
       "
     >
       <div
@@ -56,7 +57,7 @@ function Navbar() {
               w-12
               h-12
               rounded-2xl
-              bg-gradient-to-r
+              bg-linear-to-r
               from-[#7E57C2]
               to-[#5E35B1]
               flex
@@ -153,11 +154,21 @@ function Navbar() {
 
           <Link
             to="/"
-            className="
-              text-[#2D2D44]
-              hover:text-[#7E57C2]
-              transition
-            "
+           className="
+  relative
+  text-[#2D2D44]
+  font-medium
+  hover:text-[#7E57C2]
+  transition-all
+  after:absolute
+  after:left-0
+  after:bottom-[-6px]
+  after:w-0
+  after:h-[2px]
+  after:bg-[#7E57C2]
+  after:transition-all
+  hover:after:w-full
+"
           >
             Offers
           </Link>
@@ -207,28 +218,86 @@ function Navbar() {
 
         ) : (
 
-          <div className="flex items-center gap-5">
+//           <div className="flex items-center gap-5">
 
-            <Link
-              to="/profile"
-              className="
-                flex
-                items-center
-                gap-2
-                text-[#2D2D44]
-                font-medium
-                hover:text-[#7E57C2]
-                transition
-              "
-            >
+//             <Link
+//               to="/profile"
+//               className="
+//                 flex
+//                 items-center
+//                 gap-2
+//                 text-[#2D2D44]
+//                 font-medium
+//                 hover:text-[#7E57C2]
+//                 transition
+//               "
+//             >
 
-              {user?.profileImage ? (
+//               {user?.profileImage ? (
+//   <img
+//     src={`http://localhost:8081${user.profileImage}`}
+//     alt="Profile"
+//     className="
+//       w-8
+//       h-8
+//       rounded-full
+//       object-cover
+//       border
+//       border-[#E9E5F5]
+//     "
+//   />
+// ) : (
+//   <FaUserCircle size={26} />
+// )}
+
+//               <span>
+//                 {user.firstname ||
+//                   "Profile"}
+//               </span>
+
+//             </Link>
+
+//             <button
+//               onClick={handleLogout}
+//               className="
+//                 px-5
+//                 py-2.5
+//                 rounded-xl
+//                 bg-red-500
+//                 text-white
+//                 font-semibold
+//                 hover:bg-red-600
+//                 transition
+//               "
+//             >
+//               Logout
+//             </button>
+
+//           </div>
+
+<div className="flex items-center gap-4">
+
+  <Link
+    to="/profile"
+    className="
+      flex
+      items-center
+      gap-3
+      px-3
+      py-2
+      rounded-2xl
+      hover:bg-[#F8F4FF]
+      transition-all
+    "
+  >
+
+    {user?.profileImage ? (
   <img
     src={`http://localhost:8081${user.profileImage}`}
     alt="Profile"
     className="
-      w-8
-      h-8
+      w-11
+      h-11
       rounded-full
       object-cover
       border
@@ -236,33 +305,62 @@ function Navbar() {
     "
   />
 ) : (
-  <FaUserCircle size={26} />
+  <div
+    className="
+      w-11
+ white
+      font-bold
+    "
+  >
+    {user?.firstname?.charAt(0)?.toUpperCase() || "U"}
+  </div>
 )}
 
-              <span>
-                {user.firstname ||
-                  "Profile"}
-              </span>
+    <div className="hidden md:block">
 
-            </Link>
+      <p
+        className="
+          text-sm
+          text-gray-500
+        "
+      >
+        Welcome Back
+      </p>
 
-            <button
-              onClick={handleLogout}
-              className="
-                px-5
-                py-2.5
-                rounded-xl
-                bg-red-500
-                text-white
-                font-semibold
-                hover:bg-red-600
-                transition
-              "
-            >
-              Logout
-            </button>
+      <p
+        className="
+          font-semibold
+          text-[#2D2D44]
+        "
+      >
+        {user.firstname}
+      </p>
 
-          </div>
+    </div>
+
+  </Link>
+
+  <button
+    onClick={handleLogout}
+    className="
+      px-5
+      py-2.5
+      rounded-xl
+      bg-gradient-to-r
+      from-red-500
+      to-red-600
+      text-white
+      font-semibold
+      shadow-md
+      hover:shadow-xl
+      hover:-translate-y-0.5
+      transition-all
+    "
+  >
+    Logout
+  </button>
+
+</div>
 
         )}
 

@@ -150,8 +150,11 @@ function Profile() {
               <div className="flex items-center gap-6">
                 <div
   className="
-    w-24
-    h-24
+    w-32
+h-32
+border-4
+border-white/20
+shadow-2xl
     rounded-full
     overflow-hidden
     bg-white/20
@@ -169,7 +172,21 @@ function Profile() {
     />
   ) : (
 
-                    <FaUser size={40} />
+                    <div
+  className="
+    w-full
+    h-full
+    flex
+    items-center
+    justify-center
+    bg-white/10
+    text-white
+    text-4xl
+    font-bold
+  "
+>
+  {user?.firstname?.charAt(0)?.toUpperCase()}
+</div>
                   )}
                 </div>
 
@@ -178,60 +195,72 @@ function Profile() {
                     {user.firstname} {user.lastname}
                   </h1>
 
-                  <p className="text-white/80 mt-2">Premium SkyWay Member</p>
+                  <p className="text-white/80 mt-2 text-lg">
+  SkyWay Frequent Flyer
+</p>
 
-                  <div className="flex gap-2 mt-4">
-                    <span
-                      className="
-                        px-4
-                        py-2
-                        rounded-full
-                        bg-white/20
-                        text-sm
-                      "
-                    >
-                      Frequent Traveler
-                    </span>
+<div className="flex flex-wrap gap-3 mt-5">
 
-                    <span
-                      className="
-                        px-4
-                        py-2
-                        rounded-full
-                        bg-[#D4AF37]
-                        text-[#2D2D44]
-                        text-sm
-                        font-semibold
-                      "
-                    >
-                      Gold Member
-                    </span>
-                    <div className="mt-5">
-                      <label
-                        className="
+  <span
+    className="
+      px-4
+      py-2
+      rounded-full
+      bg-white/15
+      backdrop-blur-md
+      text-sm
+    "
+  >
+    Active Member
+  </span>
+
+  <span
+    className="
+      px-4
+      py-2
+      rounded-full
+      bg-[#D4AF37]
+      text-[#2D2D44]
+      text-sm
+      font-semibold
+    "
+  >
+    Verified Account
+  </span>
+
+</div>
+
+<div className="mt-5">
+
+  <label
+    className="
       inline-flex
       items-center
+      gap-2
       px-5
       py-3
+      rounded-2xl
       bg-white
       text-[#7E57C2]
-      rounded-xl
-      cursor-pointer
       font-semibold
-      hover:scale-105
-      transition
+      cursor-pointer
+      shadow-lg
+      hover:shadow-xl
+      hover:-translate-y-1
+      transition-all
     "
-                      >
-                        Upload Profile Photo
-                        <input
-                          type="file"
-                          accept="image/*"
-                          className="hidden"
-                          onChange={handleImageUpload}
-                        />
-                      </label>
-                    </div>
-                  </div>
+  >
+    📷 Change Profile Photo
+
+    <input
+      type="file"
+      accept="image/*"
+      className="hidden"
+      onChange={handleImageUpload}
+    />
+  </label>
+
+</div>
                 </div>
               </div>
               <button
@@ -393,7 +422,10 @@ function InfoCard({ icon, label, value }) {
         flex
         items-start
         gap-4
-        hover:shadow-md
+        hover:shadow-lg
+hover:-translate-y-1
+transition-all
+duration-300
         transition
       "
     >

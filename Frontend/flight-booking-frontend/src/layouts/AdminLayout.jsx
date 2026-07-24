@@ -9,7 +9,6 @@ import {
   FaClipboardList,
   FaChartPie,
   FaSignOutAlt,
-  // FaMapMarkerAlt,
   FaChair,
   FaCog,
 } from "react-icons/fa";
@@ -118,13 +117,10 @@ function AdminLayout() {
     border-r
     border-[#E9E5F5]
     z-50
-    overflow-y-auto
-    scrollbar-thin
-    scrollbar-thumb-purple-300
-    scrollbar-track-transparent
+    flex
+    flex-col
   "
->
-  <div className="p-4 pb-24">
+>  <div className="flex-1 overflow-y-auto p-4">
     <nav className="space-y-2">
       <NavLink
         to="/admin"
@@ -162,7 +158,14 @@ function AdminLayout() {
         <FaChair />
         Seats
       </NavLink>
-
+<NavLink
+        to="/admin/bookings"
+        className={linkClass}
+        onClick={() => setSidebarOpen(false)}
+      >
+        <FaClipboardList />
+        Bookings
+      </NavLink>
       <NavLink
         to="/admin/aircraft"
         className={linkClass}
@@ -199,24 +202,15 @@ function AdminLayout() {
         Service Pricing
       </NavLink>
 
-      <NavLink
-        to="/admin/bookings"
-        className={linkClass}
-        onClick={() => setSidebarOpen(false)}
-      >
-        <FaClipboardList />
-        Bookings
-      </NavLink>
+      
     </nav>
   </div>
 
+  <div className="p-4 border-t border-[#E9E5F5]">
   <button
     onClick={logout}
     className="
-      absolute
-      bottom-5
-      left-4
-      right-4
+      w-full
       flex
       items-center
       justify-center
@@ -225,11 +219,15 @@ function AdminLayout() {
       rounded-xl
       bg-red-500
       text-white
+      font-medium
+      hover:bg-red-600
+      transition
     "
   >
     <FaSignOutAlt />
     Logout
   </button>
+</div>
 </aside>
         </>
       )}

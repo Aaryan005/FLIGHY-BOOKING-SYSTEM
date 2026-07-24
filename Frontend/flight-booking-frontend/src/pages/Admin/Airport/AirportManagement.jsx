@@ -11,11 +11,10 @@ function AirportManagement() {
 
   const [airports, setAirports] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
-
-  const fetchAirports = async () => {
+const fetchAirports = async () => {
   try {
-    const response = await getAllAirports();
-    return response.data || [];
+    const airportsData = await getAllAirports();
+    return airportsData || [];
   } catch (error) {
     console.error(error);
     return [];
@@ -23,28 +22,32 @@ function AirportManagement() {
 };
 
 useEffect(() => {
-  const loadData = async () => {
+  const loadAirports = async () => {
     const airportsData = await fetchAirports();
     setAirports(airportsData);
   };
 
-  loadData();
+  loadAirports();
 }, []);
 
-  const handleDelete = async (airportId) => {
-    const confirmDelete = window.confirm(
-      "Delete this airport?"
-    );
+ const handleDelete = async (airportId) => {
+  const confirmDelete = window.confirm(
+    "Delete this airport?"
+  );
 
-    if (!confirmDelete) return;
+  if (!confirmDelete) return;
 
-    try {
-      await deleteAirport(airportId);
-      fetchAirports();
-    } catch (error) {
-      console.error(error);
-    }
-  };
+  try {
+    await deleteAirport(airportId);
+
+    const airportsData =
+      await fetchAirports();
+
+    setAirports(airportsData);
+  } catch (error) {
+    console.error(error);
+  }
+};
 
   const filteredAirports = useMemo(() => {
     return airports.filter(

@@ -1,10 +1,24 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import Navbar from "../../../components/Navbar";
+import { useEffect } from "react";
 
 function BookingSuccess() {
 
   const navigate = useNavigate();
   const location = useLocation();
+useEffect(() => {
+  window.history.pushState(null, "", window.location.href);
+
+  const handleBackButton = () => {
+    navigate("/", { replace: true });
+  };
+
+  window.addEventListener("popstate", handleBackButton);
+
+  return () => {
+    window.removeEventListener("popstate", handleBackButton);
+  };
+}, [navigate]);
 
   const { booking } = location.state || {};
 

@@ -69,11 +69,16 @@ export default function AdminFlight() {
     flights.length;
 
   const scheduledFlights =
-    flights.filter(
-      (flight) =>
-        flight.status ===
-        "SCHEDULED"
-    ).length;
+  flights.filter(
+    (flight) =>
+      flight.status === "SCHEDULED"
+  ).length;
+
+const completedFlights =
+  flights.filter(
+    (flight) =>
+      flight.status === "COMPLETED"
+  ).length;
 
   const totalSeats =
     flights.reduce(
@@ -98,7 +103,7 @@ export default function AdminFlight() {
 
       </div>
 
-      <div className="grid md:grid-cols-3 gap-5 mb-6">
+      <div className="grid md:grid-cols-4 gap-4 mb-6">
 
         <div className="bg-white rounded-3xl shadow p-6">
           <p>Total Flights</p>
@@ -115,6 +120,13 @@ export default function AdminFlight() {
             {scheduledFlights}
           </h2>
         </div>
+        <div className="bg-white rounded-3xl shadow p-6">
+  <p>Completed Flights</p>
+
+  <h2 className="text-3xl font-bold text-blue-600">
+    {completedFlights}
+  </h2>
+</div>
 
         <div className="bg-white rounded-3xl shadow p-6">
           <p>Total Seats</p>
@@ -215,47 +227,78 @@ export default function AdminFlight() {
                   </td>
 
                   <td className="p-4">
-                    {flight.flightDate}
-                  </td>
+  {new Date(
+    flight.flightDate
+  ).toLocaleDateString("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  })}
+</td>
 
-                  <td className="p-4">
-  {flight.sourceAirportId}
+                  <td className="p-4 font-medium">
+  {flight.sourceAirportCode}
   {" → "}
-  {flight.destinationAirportId}
+  {flight.destinationAirportCode}
 </td>
 
                   <td className="p-4">
-                    {
-                      flight.departureTime
-                    }
-                  </td>
+  {new Date(
+    flight.departureTime
+  ).toLocaleTimeString("en-IN", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+  })}
+</td>
 
                   <td className="p-4">
-                    {
-                      flight.arrivalTime
-                    }
-                  </td>
-
+  {new Date(
+    flight.arrivalTime
+  ).toLocaleTimeString("en-IN", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+  })}
+</td>
                   <td className="p-4">
-                    {
-                      flight.availableSeats
-                    }
-                    {" / "}
-                    {
-                      flight.totalSeats
-                    }
+                    <div>
+  <p>
+    {flight.bookedSeats}
+    {" / "}
+    {flight.totalSeats}
+  </p>
+
+  <div className="w-32 bg-gray-200 rounded-full h-2 mt-1">
+    <div
+      className="bg-[#7E57C2] h-2 rounded-full"
+      style={{
+        width: `${
+          (flight.bookedSeats /
+            flight.totalSeats) *
+          100
+        }%`,
+      }}
+    />
+  </div>
+</div>
                   </td>
 
                   <td className="p-4">
 
                     <span
-                      className={`px-3 py-1 rounded-full text-sm ${
-                        flight.status ===
-                        "SCHEDULED"
-                          ? "bg-green-100 text-green-700"
-                          : "bg-red-100 text-red-700"
-                      }`}
-                    >
+  className={`px-3 py-1 rounded-full text-xs font-semibold ${
+    flight.status === "SCHEDULED"
+      ? "bg-green-100 text-green-700"
+      : flight.status === "BOARDING"
+      ? "bg-yellow-100 text-yellow-700"
+      : flight.status === "DEPARTED"
+      ? "bg-blue-100 text-blue-700"
+      : flight.status === "ARRIVED"
+      ? "bg-purple-100 text-purple-700"
+      : "bg-red-100 text-red-700"
+  }`}
+>
                       {
                         flight.status
                       }

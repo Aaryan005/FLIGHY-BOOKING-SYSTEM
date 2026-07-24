@@ -1,20 +1,24 @@
-import { Navigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 
-function ProtectedRoute({ children }) {
+const ProtectedRoute = ({ children }) => {
 
-    const user =
-        localStorage.getItem("user");
+  const user = localStorage.getItem("user");
 
-    if (!user) {
-        return (
-            <Navigate
-                to="/login"
-                replace
-            />
-        );
-    }
+  const location = useLocation();
 
-    return children;
-}
+  if (!user) {
+    return (
+      <Navigate
+        to="/login"
+        state={{
+          from: location.pathname,
+        }}
+        replace
+      />
+    );
+  }
+
+  return children;
+};
 
 export default ProtectedRoute;

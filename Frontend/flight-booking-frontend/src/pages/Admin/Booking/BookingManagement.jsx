@@ -18,7 +18,6 @@ function BookingManagement() {
       try {
         const response =
           await getAllBookings();
-
         setBookings(
           response.data || []
         );
@@ -113,25 +112,53 @@ function BookingManagement() {
         booking.status ===
         "CONFIRMED"
     ).length;
+const canCancelBooking = (booking) => {
+  if (booking.status === "CANCELLED") {
+    return false;
+  }
+
+  const flightDate = new Date(
+    booking.flightDate + "T00:00:00"
+  );
+
+  const today = new Date();
+
+  today.setHours(0, 0, 0, 0);
+
+  return flightDate >= today;
+};
+
 
   return (
     <div className="min-h-screen bg-[#FCFAFF]">
 
-      <div className="max-w-7xl mx-auto">
+      <div className="w-full">
 
         {/* Header */}
 
         <div className="mb-8">
+  <div className="flex items-center justify-between">
 
-          <h1 className="text-4xl font-bold text-[#2D2D44]">
-            Booking Management
-          </h1>
+    <div>
+      <h1 className="text-4xl font-bold text-[#2D2D44]">
+        Booking Management
+      </h1>
 
-          <p className="text-[#6B7280] mt-2">
-            Manage passenger bookings and reservations
-          </p>
+      <p className="text-[#6B7280] mt-2">
+        Monitor reservations, cancellations and revenue analytics
+      </p>
+    </div>
 
-        </div>
+    <div className="hidden md:flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#F3EEFF]">
+      <span className="h-3 w-3 rounded-full bg-green-500"></span>
+
+      <span className="font-medium text-[#5E35B1]">
+        Live Data
+      </span>
+    </div>
+
+  </div>
+</div>
 
         {/* Message */}
 
@@ -158,19 +185,43 @@ function BookingManagement() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
 
-          <div className="bg-white border border-[#E9E5F5] rounded-3xl p-6 shadow-sm">
+          <div
+  className="
+    bg-white
+    border
+    border-[#E9E5F5]
+    rounded-3xl
+    p-6
+    shadow-sm
+    hover:shadow-lg
+    transition-all
+    duration-300
+  "
+>
 
             <p className="text-[#6B7280]">
               Total Bookings
             </p>
 
-            <h2 className="text-4xl font-bold text-[#7E57C2] mt-2">
-              {bookings.length}
+            <h2 className="text-4xl font-bold mt-2">
+           {bookings.length.toLocaleString()}
             </h2>
 
           </div>
 
-          <div className="bg-white border border-[#E9E5F5] rounded-3xl p-6 shadow-sm">
+          <div
+  className="
+    bg-white
+    border
+    border-[#E9E5F5]
+    rounded-3xl
+    p-6
+    shadow-sm
+    hover:shadow-lg
+    transition-all
+    duration-300
+  "
+>
 
             <p className="text-[#6B7280]">
               Confirmed
@@ -182,19 +233,43 @@ function BookingManagement() {
 
           </div>
 
-          <div className="bg-white border border-[#E9E5F5] rounded-3xl p-6 shadow-sm">
+          <div
+  className="
+    bg-white
+    border
+    border-[#E9E5F5]
+    rounded-3xl
+    p-6
+    shadow-sm
+    hover:shadow-lg
+    transition-all
+    duration-300
+  "
+>
 
             <p className="text-[#6B7280]">
               Revenue
             </p>
 
             <h2 className="text-3xl font-bold text-[#D4AF37] mt-2">
-              ₹{totalRevenue}
+             ₹{totalRevenue.toLocaleString()}
             </h2>
 
           </div>
 
-          <div className="bg-white border border-[#E9E5F5] rounded-3xl p-6 shadow-sm">
+          <div
+  className="
+    bg-white
+    border
+    border-[#E9E5F5]
+    rounded-3xl
+    p-6
+    shadow-sm
+    hover:shadow-lg
+    transition-all
+    duration-300
+  "
+>
 
             <p className="text-[#6B7280]">
               Search Results
@@ -214,76 +289,102 @@ function BookingManagement() {
 
         <div className="mb-6">
 
-          <input
-            type="text"
-            placeholder="Search booking reference, booking ID, user ID..."
-            value={searchTerm}
-            onChange={(e) =>
-              setSearchTerm(
-                e.target.value
-              )
-            }
-            className="
-              w-full
-              md:w-96
-              p-4
-              rounded-2xl
-              border
-              border-[#E9E5F5]
-              bg-white
-              focus:outline-none
-              focus:ring-2
-              focus:ring-[#B39DDB]
-            "
-          />
+          <div className="mb-8">
+  <div className="relative max-w-lg">
+
+    <input
+      type="text"
+      placeholder="Search bookings..."
+      value={searchTerm}
+      onChange={(e) =>
+        setSearchTerm(e.target.value)
+      }
+      className="
+        w-full
+        pl-5
+        pr-5
+        py-4
+        rounded-2xl
+        border
+        border-[#E9E5F5]
+        bg-white
+        shadow-sm
+        focus:ring-2
+        focus:ring-[#B39DDB]
+        focus:outline-none
+      "
+    />
+
+  </div>
+</div>
 
         </div>
 
         {/* Table */}
 
-        <div className="bg-white border border-[#E9E5F5] rounded-3xl overflow-hidden shadow-sm">
+        <div
+  className="
+    bg-white
+    border
+    border-[#E9E5F5]
+    rounded-3xl
+    p-6
+    shadow-sm
+    hover:shadow-lg
+    transition-all
+    duration-300
+  "
+>
 
           <div className="overflow-x-auto">
 
-            <table className="w-full">
+            <table className="w-full table-fixed">
 
               <thead>
 
-                <tr className="bg-[#F3EEFF]">
+                <tr
+  className="
+    bg-gradient-to-r
+    from-[#F7F3FF]
+    to-[#FFF8E7]
+  "
+>
 
-                  <th className="p-4 text-left">
+                  <th className="w-[90px] p-4 text-left">
                     Booking ID
                   </th>
 
-                  <th className="p-4 text-left">
+                  <th className="w-[180px] p-4 text-left">
                     Reference
                   </th>
 
-                  <th className="p-4 text-left">
+                  <th className=" w-[100px] p-4 text-left">
                     User
                   </th>
 
-                  <th className="p-4 text-left">
+                  <th className=" w-[140px] p-4 text-left">
                     Flight
                   </th>
 
-                  <th className="p-4 text-left">
+                  <th className="w-[180px] p-4 text-left">Route</th>
+
+                  <th className="w-[100px] p-4 text-left">
                     Passengers
                   </th>
 
-                  <th className="p-4 text-left">
+                  <th className="w-[140px] p-4 text-left">
                     Amount
                   </th>
 
-                  <th className="p-4 text-left">
+                  <th className="w-[180px] p-4 text-left">
                     Date
                   </th>
 
-                  <th className="p-4 text-left">
+                  <th className="w-[160px] p-4 text-left">
                     Status
                   </th>
 
-                  <th className="p-4 text-center">
+                  <th className="w-50 p-4 text-center">
                     Actions
                   </th>
 
@@ -304,11 +405,12 @@ function BookingManagement() {
                           booking.bookingId
                         }
                         className="
-                          border-t
-                          border-[#E9E5F5]
-                          hover:bg-[#F8F4FF]
-                          transition
-                        "
+  border-b
+  border-[#F0ECF8]
+  hover:bg-[#FAF8FF]
+  transition-all
+  duration-200
+"
                       >
 
                         <td className="p-4">
@@ -332,11 +434,14 @@ function BookingManagement() {
                         <td className="p-4 font-medium">
   {booking.flightNumber}
 </td>
-<th>Route</th>
-<td>
-  {booking.sourceCity}
-  {" → "}
-  {booking.destinationCity}
+<td className="p-4">
+  <div className="font-medium">
+    {booking.sourceCity}
+    <span className="mx-2 text-gray-400">
+      →
+    </span>
+    {booking.destinationCity}
+  </div>
 </td>
 
                         <td className="p-4">
@@ -353,10 +458,15 @@ function BookingManagement() {
                         </td>
 
                         <td className="p-4">
-                          {booking.bookingDate?.replace(
-                            "T",
-                            " "
-                          )}
+                          {new Date(
+  booking.bookingDate
+).toLocaleString("en-IN", {
+  day: "2-digit",
+  month: "short",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+})}
                         </td>
 
                         <td className="p-4">
@@ -404,27 +514,35 @@ function BookingManagement() {
                               View
                             </button>
 
-                            {booking.status !==
-                              "CANCELLED" && (
-                              <button
-                                onClick={() =>
-                                  handleCancel(
-                                    booking.bookingId
-                                  )
-                                }
-                                className="
-                                  px-4
-                                  py-2
-                                  rounded-xl
-                                  bg-red-500
-                                  text-white
-                                  hover:bg-red-600
-                                "
-                              >
-                                Cancel
-                              </button>
-                            )}
-
+                            {canCancelBooking(booking) ? (
+  <button
+    onClick={() =>
+      handleCancel(booking.bookingId)
+    }
+    className="
+      px-4
+      py-2
+      rounded-xl
+      bg-red-500
+      text-white
+    "
+  >
+    Cancel
+  </button>
+) : (
+  <span
+    className="
+      px-4
+      py-2
+      rounded-xl
+      bg-gray-100
+      text-gray-500
+      text-sm
+    "
+  >
+    Expired
+  </span>
+)}
                           </div>
 
                         </td>
@@ -437,17 +555,22 @@ function BookingManagement() {
                 ) : (
 
                   <tr>
+<td
+  colSpan="10"
+  className="py-20 text-center"
+>
+  <div className="text-6xl mb-4">
+    ✈
+  </div>
 
-                    <td
-                      colSpan="9"
-                      className="
-                        p-10
-                        text-center
-                        text-[#6B7280]
-                      "
-                    >
-                      No Bookings Found
-                    </td>
+  <h3 className="text-xl font-semibold text-gray-700">
+    No Bookings Found
+  </h3>
+
+  <p className="text-gray-500 mt-2">
+    Try changing your search criteria
+  </p>
+</td>
 
                   </tr>
 

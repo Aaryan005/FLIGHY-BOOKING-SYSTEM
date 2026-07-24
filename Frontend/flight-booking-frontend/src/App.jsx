@@ -32,168 +32,165 @@ import AdminServicePricing from "./pages/admin/AdditionalService/AdminServicePri
 import AdditionalServices from "./pages/AdditionalServices";
 import PassengerDetails from "./pages/PassengerDetails";
 
-
 import SeatSelection from "./pages/User/Seat/SeatSelection";
 import AdminAircraft from "./pages/Admin/Aircraft/AdminAircraft";
 import AdminSchedule from "./pages/Admin/Schedule/AdminSchedule";
-import AdminRoute from "./pages/Admin/Route/AdminRoute";
-
-
+import AdminRouteManagement from "./pages/Admin/Route/AdminRouteManagement";
 
 import Ticket from "./pages/User/Ticket/Ticket";
 import PnrSearch from "./pages/User/PNR/PnrSearch";
+import AdminRoute from "./components/AdminRoute";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Public Routes */}
 
-  {/* Public Routes */}
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
 
-  <Route path="/" element={<Home />} />
-  <Route path="/login" element={<Login />} />
-  <Route path="/register" element={<Register />} />
+        <Route
+          path="/profile"
+          element={
+            <ProtectedRoute>
+              <Profile />
+            </ProtectedRoute>
+          }
+        />
 
-  <Route
-    path="/profile"
-    element={
-      <ProtectedRoute>
-        <Profile />
-      </ProtectedRoute>
-    }
-  />
+        <Route
+          path="/edit-profile"
+          element={
+            <ProtectedRoute>
+              <EditProfile />
+            </ProtectedRoute>
+          }
+        />
 
-  <Route
-    path="/edit-profile"
-    element={<EditProfile />}
-  />
+        {/* Flight Module */}
 
-  {/* Flight Module */}
+        <Route path="/search-flights" element={<FlightSearch />} />
 
-  <Route
-    path="/search-flights"
-    element={<FlightSearch />}
-  />
+        <Route path="/flight-results" element={<FlightResults />} />
 
-  <Route
-    path="/flight-results"
-    element={<FlightResults />}
-  />
+        <Route path="/flights/:flightId" element={<FlightDetails />} />
 
-  <Route
-    path="/flights/:flightId"
-    element={<FlightDetails />}
-  />
+        {/* Booking Flow */}
 
-  {/* Booking Flow */}
+        {/* Admin Routes */}
 
-  <Route
-    path="/additional-services"
-    element={<AdditionalServices />}
-  />
+        <Route
+          path="/admin"
+          element={
+            <AdminRoute>
+              <AdminLayout />
+            </AdminRoute>
+          }
+        >
+          <Route index element={<AdminDashboard />} />
 
-  <Route
-    path="/passenger-details"
-    element={<PassengerDetails />}
-  />
+          <Route path="airports" element={<AirportManagement />} />
 
-  {/* Admin Routes */}
+          <Route path="airports/add" element={<AddAirport />} />
 
-  <Route
-    path="/admin"
-    element={<AdminLayout />}
-  >
+          <Route path="airports/edit/:airportId" element={<EditAirport />} />
 
-    <Route
-      index
-      element={<AdminDashboard />}
-    />
+          <Route path="flights" element={<FlightManagement />} />
 
-    <Route
-      path="airports"
-      element={<AirportManagement />}
-    />
+          <Route path="bookings" element={<BookingManagement />} />
 
-    <Route
-      path="airports/add"
-      element={<AddAirport />}
-    />
+          <Route path="bookings/:bookingId" element={<ViewBooking />} />
 
-    <Route
-      path="airports/edit/:airportId"
-      element={<EditAirport />}
-    />
+          <Route
+            path="/admin/service-pricing"
+            element={<AdminServicePricing />}
+          />
 
-    <Route
-      path="flights"
-      element={<FlightManagement />}
-    />
+          <Route path="/admin/seats" element={<AdminSeats />} />
 
-    <Route
-      path="bookings"
-      element={<BookingManagement />}
-    />
+          <Route path="/admin/aircraft" element={<AdminAircraft />} />
 
-    <Route
-      path="bookings/:bookingId"
-      element={<ViewBooking />}
-    />
+          <Route path="schedules" element={<AdminSchedule />} />
 
-    <Route
-  path="/admin/service-pricing"
-  element={<AdminServicePricing />}
-/>
+          <Route path="routes" element={<AdminRouteManagement />} />
+        </Route>
 
-<Route
-  path="/admin/seats"
-  element={<AdminSeats />}
-/>
+        <Route
+          path="/ticket/:bookingId"
+          element={
+            <ProtectedRoute>
+              <Ticket />
+            </ProtectedRoute>
+          }
+        />
 
-<Route
-  path="/admin/aircraft"
-  element={<AdminAircraft />}
-/>
+        <Route path="/track-ticket" element={<PnrSearch />} />
 
-<Route
-  path="schedules"
-  element={<AdminSchedule />}
- />
+        <Route
+          path="/seat-selection/:flightId"
+          element={
+            <ProtectedRoute>
+              <SeatSelection />
+            </ProtectedRoute>
+          }
+        />
 
- <Route
-  path="routes"
-  element={<AdminRoute />}
- />
+        <Route
+          path="/additional-services"
+          element={
+            <ProtectedRoute>
+              <AdditionalServices />
+            </ProtectedRoute>
+          }
+        />
 
-  </Route>
-  <Route
-  path="/booking-review"
-  element={<BookingReview />}
-/>
+        <Route
+          path="/passenger-details"
+          element={
+            <ProtectedRoute>
+              <PassengerDetails />
+            </ProtectedRoute>
+          }
+        />
 
-<Route
-  path="/booking-success"
-  element={<BookingSuccess />}
- />
-<Route
-  path="/my-bookings"
-  element={<MyBookings />}
-/>
- <Route
-  path="/seat-selection/:flightId"
-  element={<SeatSelection />}
-/>
+        <Route
+          path="/booking-review"
+          element={
+            <ProtectedRoute>
+              <BookingReview />
+            </ProtectedRoute>
+          }
+        />
 
-<Route
-  path="/ticket/:bookingId"
-  element={<Ticket />}
-/>
+        <Route
+          path="/booking-success"
+          element={
+            <ProtectedRoute>
+              <BookingSuccess />
+            </ProtectedRoute>
+          }
+        />
 
-<Route
-  path="/track-ticket"
-  element={<PnrSearch />}
-/>
+        <Route
+          path="/my-bookings"
+          element={
+            <ProtectedRoute>
+              <MyBookings />
+            </ProtectedRoute>
+          }
+        />
 
-</Routes>
+        <Route
+          path="/profile"
+          element={
+            <ProtectedRoute>
+              <Profile />
+            </ProtectedRoute>
+          }
+        />
+      </Routes>
     </BrowserRouter>
   );
 }

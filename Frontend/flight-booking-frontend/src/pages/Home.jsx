@@ -156,17 +156,17 @@ function Home() {
               <div className="relative">
 
   <img
-  src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1200"
-  alt="SkyWay Flight"
-  className="
-    rounded-[32px]
-    shadow-2xl
-    hover:scale-105
-    transition
-    duration-500
-    w-full
-  "
-/>
+    src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1200"
+    alt="SkyWay Flight"
+    className="
+      rounded-[32px]
+      shadow-2xl
+      hover:scale-105
+      transition
+      duration-500
+      w-full
+    "
+  />
 
 </div>
 
@@ -178,121 +178,108 @@ function Home() {
 
         {/* SEARCH */}
 
-        <section className="max-w-7xl mx-auto px-6 -mt-16 relative z-20">
+        {/* QUICK ACTIONS */}
+<section className="max-w-7xl mx-auto px-6 -mt-16 relative z-20">
+  <div className="grid md:grid-cols-3 gap-6">
 
-          <div
-            className="
-              bg-white/90
-              backdrop-blur-md
-              border
-              border-[#E9E5F5]
-              rounded-[32px]
-              shadow-2xl
-              p-8
-            "
-          >
+    {/* Search Flights */}
+    <div
+      onClick={() => navigate("/search-flights")}
+      className="
+        bg-white
+        rounded-[32px]
+        border
+        border-[#E9E5F5]
+        p-8
+        shadow-xl
+        cursor-pointer
+        hover:-translate-y-2
+        hover:shadow-2xl
+        transition-all
+      "
+    >
+      <div className="text-5xl mb-5">✈️</div>
 
-            <div className="mb-6">
+      <h3 className="text-2xl font-bold text-[#2D2D44]">
+        Search Flights
+      </h3>
 
-  <h2 className="text-3xl font-bold text-[#2D2D44]">
-    Find Your Next Journey
-  </h2>
+      <p className="text-gray-500 mt-3">
+        Explore routes, compare fares, and book your next journey.
+      </p>
 
-  <p className="text-gray-500 mt-2">
-    Search flights across India and worldwide
-  </p>
+      <div className="mt-6 flex items-center gap-2 text-[#7E57C2] font-semibold">
+        Start Booking
+        <FaArrowRight />
+      </div>
+    </div>
 
-</div>
+    {/* My Bookings */}
+    <div
+      onClick={() => navigate("/my-bookings")}
+      className="
+        bg-white
+        rounded-[32px]
+        border
+        border-[#E9E5F5]
+        p-8
+        shadow-xl
+        cursor-pointer
+        hover:-translate-y-2
+        hover:shadow-2xl
+        transition-all
+      "
+    >
+      <div className="text-5xl mb-5">🎫</div>
 
-            <div className="grid lg:grid-cols-5 gap-4">
+      <h3 className="text-2xl font-bold text-[#2D2D44]">
+        My Bookings
+      </h3>
 
-              <input
-                type="text"
-                placeholder="From"
-                className="
-  border
-  border-[#E9E5F5]
-  p-4
-  rounded-2xl
-  bg-white
-  focus:ring-2
-  focus:ring-[#7E57C2]
-  focus:border-transparent
-  transition-all
-"
-              />
+      <p className="text-gray-500 mt-3">
+        View upcoming trips, download tickets, and manage reservations.
+      </p>
 
-              <input
-                type="text"
-                placeholder="To"
-                className="
-  border
-  border-[#E9E5F5]
-  p-4
-  rounded-2xl
-  bg-white
-  focus:ring-2
-  focus:ring-[#7E57C2]
-  focus:border-transparent
-  transition-all
-"
-              />
+      <div className="mt-6 flex items-center gap-2 text-[#7E57C2] font-semibold">
+        View Bookings
+        <FaArrowRight />
+      </div>
+    </div>
 
-              <input
-                type="date"
-                className="
-  border
-  border-[#E9E5F5]
-  p-4
-  rounded-2xl
-  bg-white
-  focus:ring-2
-  focus:ring-[#7E57C2]
-  focus:border-transparent
-  transition-all
-"
-              />
+    {/* My Profile */}
+    <div
+      onClick={() => navigate("/profile")}
+      className="
+        bg-white
+        rounded-[32px]
+        border
+        border-[#E9E5F5]
+        p-8
+        shadow-xl
+        cursor-pointer
+        hover:-translate-y-2
+        hover:shadow-2xl
+        transition-all
+      "
+    >
+      <div className="text-5xl mb-5">👤</div>
 
-              <select
-                className="
-  border
-  border-[#E9E5F5]
-  p-4
-  rounded-2xl
-  bg-white
-  focus:ring-2
-  focus:ring-[#7E57C2]
-  focus:border-transparent
-  transition-all
-"
-              >
-                <option>Economy</option>
-                <option>Business</option>
-                <option>First Class</option>
-              </select>
+      <h3 className="text-2xl font-bold text-[#2D2D44]">
+        My Profile
+      </h3>
 
-              <button
-                onClick={() =>
-                  navigate(
-                    "/search-flights"
-                  )
-                }
-                className="
-                  bg-[#7E57C2]
-                  text-white
-                  rounded-2xl
-                  font-semibold
-                  hover:bg-[#5E35B1]
-                "
-              >
-                Search
-              </button>
+      <p className="text-gray-500 mt-3">
+        Update personal details, profile picture, and preferences.
+      </p>
 
-            </div>
+      <div className="mt-6 flex items-center gap-2 text-[#7E57C2] font-semibold">
+        Manage Profile
+        <FaArrowRight />
+      </div>
+    </div>
 
-          </div>
-
-        </section>
+  </div>
+</section>
 
         {/* WHY SKYWAY */}
 
@@ -498,114 +485,69 @@ duration-300">
           </div>
 
         </section>
-{/* CTA */}
 
-<section className="py-24 px-6">
+        {/* CTA */}
 
-  <div
-    className="
-      max-w-5xl
-      mx-auto
-      bg-gradient-to-r
-      from-[#7E57C2]
-      via-[#6C4BC4]
-      to-[#5E35B1]
-      rounded-[40px]
-      p-12
-      md:p-16
-      text-center
-      text-white
-      shadow-2xl
-      relative
-      overflow-hidden
-    "
-  >
+        <section className="py-20">
 
-    <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl" />
+          <div className="max-w-4xl mx-auto px-6 text-center">
 
-    <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#D4AF37]/20 rounded-full blur-3xl" />
+            <h2 className="text-5xl font-bold text-[#2D2D44]">
+              Ready For Your Next Trip?
+            </h2>
 
-    <div className="relative z-10">
+            <p className="mt-6 text-lg text-[#6B7280]">
+              Explore destinations, compare
+              fares and start your journey
+              today.
+            </p>
 
-      <h2 className="text-4xl md:text-5xl font-bold">
-        Ready For Your Next Adventure?
-      </h2>
+            <button
+              onClick={() =>
+                navigate(
+                  "/search-flights"
+                )
+              }
+              className="
+                mt-8
+                px-10
+                py-4
+                rounded-2xl
+                bg-[#7E57C2]
+                text-white
+                font-semibold
+                hover:bg-[#5E35B1]
+                transition
+              "
+            >
+              Book Your Flight
+            </button>
 
-      <p className="mt-6 text-lg text-white/90 max-w-2xl mx-auto">
-        Discover amazing destinations,
-        compare fares, and enjoy a
-        premium booking experience
-        with SkyWay.
-      </p>
+          </div>
 
-      <button
-        onClick={() =>
-          navigate("/search-flights")
-        }
-        className="
-          mt-8
-          px-10
-          py-4
-          rounded-2xl
-          bg-[#D4AF37]
-          text-[#2D2D44]
-          font-bold
-          hover:scale-105
-          transition-all
-        "
-      >
-        Search Flights
-      </button>
-
-    </div>
-
-  </div>
-
-</section>
+        </section>
 
         {/* FOOTER */}
 
-        <footer className="bg-white border-t border-[#E9E5F5] py-16">
+        <footer className="bg-white border-t border-[#E9E5F5] py-12">
 
-  <div className="max-w-7xl mx-auto px-6">
+          <div className="max-w-7xl mx-auto px-6 text-center">
 
-    <div className="text-center">
+            <h2 className="text-3xl font-bold text-[#7E57C2]">
+              SkyWay
+            </h2>
 
-      <h2 className="text-4xl font-bold text-[#7E57C2]">
-        SkyWay
-      </h2>
+            <p className="text-[#6B7280] mt-3">
+              Discover More. Travel Better.
+            </p>
 
-      <p className="text-[#6B7280] mt-3">
-        Discover More. Travel Better.
-      </p>
+            <p className="text-gray-400 mt-6">
+              © 2026 SkyWay. All Rights Reserved.
+            </p>
 
-      <div
-        className="
-          flex
-          flex-wrap
-          justify-center
-          gap-8
-          mt-8
-          text-[#4B5563]
-          font-medium
-        "
-      >
-        <span>Flights</span>
-        <span>My Bookings</span>
-        <span>Track Ticket</span>
-        <span>Support</span>
-        <span>Privacy Policy</span>
-      </div>
+          </div>
 
-      <p className="text-gray-400 mt-10">
-        © 2026 SkyWay. All Rights Reserved.
-      </p>
-
-    </div>
-
-  </div>
-
-</footer>
+        </footer>
 
       </div>
     </>

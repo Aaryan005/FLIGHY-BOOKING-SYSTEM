@@ -25,7 +25,6 @@ function FlightDetails() {
 
   const [loading, setLoading] =
     useState(true);
-
   useEffect(() => {
     const loadFlight = async () => {
       try {
@@ -521,32 +520,32 @@ duration-300
   </button>
 
   <button
-    onClick={() =>
-      navigate(
-        `/additional-services/${flight.flightId}`,
-        {
-          state: {
-            flight,
-          },
-        }
-      )
-    }
-    className="
-      flex-1
-      py-4
-      rounded-2xl
-      bg-gradient-to-r
-      from-[#7E57C2]
-      to-[#5E35B1]
-      text-white
-      font-bold
-      hover:shadow-xl
-      hover:scale-[1.01]
-      transition-all
-    "
-  >
-    Continue Booking →
-  </button>
+  onClick={() =>
+    navigate(
+      `/seat-selection/${flight.flightId}`,
+      {
+        state: {
+          flight,
+        },
+      }
+    )
+  }
+  className="
+    flex-1
+    py-4
+    rounded-2xl
+    bg-gradient-to-r
+    from-[#7E57C2]
+    to-[#5E35B1]
+    text-white
+    font-bold
+    hover:shadow-xl
+    hover:scale-[1.01]
+    transition-all
+  "
+>
+  Continue Booking →
+</button>
 
 </div>
 

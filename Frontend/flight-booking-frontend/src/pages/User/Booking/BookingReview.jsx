@@ -64,6 +64,7 @@ function BookingReview() {
       const response = await createBooking(bookingRequest);
 
       navigate("/booking-success", {
+        replace: true,
         state: {
           booking: response.data,
         },

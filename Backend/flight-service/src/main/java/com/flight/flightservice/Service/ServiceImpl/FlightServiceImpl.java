@@ -14,7 +14,9 @@ import org.springframework.stereotype.Service;
 import com.flight.flightservice.Client.MasterServiceClient;
 import com.flight.flightservice.Dto.AirportResponse;
 
+import java.time.Duration;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -58,13 +60,72 @@ public class FlightServiceImpl implements FlightService {
 
     @Override
     public List<FlightResponse> getAllFlights() {
-
+        updateFlightStatuses();
         return flightRepository.findAll()
                 .stream()
                 .map(this::buildFlightResponse)
                 .toList();
     }
+    private void updateFlightStatuses() {
 
+        LocalDateTime now = LocalDateTime.now();
+
+        List<Flight> flights =
+                flightRepository.findAll();
+
+        for (Flight flight : flights) {
+
+            if (flight.getStatus() ==
+                    FlightStatus.CANCELLED) {
+                continue;
+            }
+
+            LocalDateTime departure =
+                    flight.getDepartureTime();
+
+            LocalDateTime arrival =
+                    flight.getArrivalTime();
+
+            if (now.isAfter(arrival)) {
+
+                flight.setStatus(
+                        FlightStatus.COMPLETED);
+
+            } else if (
+                    Duration.between(
+                            departure,
+                            now
+                    ).toMinutes() >= 0) {
+
+                flight.setStatus(
+                        FlightStatus.DEPARTED);
+
+            } else {
+
+                long minutesToDeparture =
+                        Duration.between(
+                                now,
+                                departure
+                        ).toMinutes();
+
+                if (minutesToDeparture <= 60 &&
+                        minutesToDeparture > 0) {
+
+                    flight.setStatus(
+                            FlightStatus.BOARDING);
+
+                } else {
+
+                    flight.setStatus(
+                            FlightStatus.SCHEDULED);
+                }
+            }
+        }
+
+        flightRepository.saveAll(
+                flights
+        );
+    }
     @Override
     public FlightResponse updateFlight(
             Long flightId,

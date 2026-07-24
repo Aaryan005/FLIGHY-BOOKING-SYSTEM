@@ -1,30 +1,25 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import {
-  FaPlaneDeparture,
-  FaEnvelope,
-  FaLock,
-} from "react-icons/fa";
+import { FaPlaneDeparture, FaEnvelope, FaLock } from "react-icons/fa";
+import { useLocation } from "react-router-dom";
 
 import { loginUser } from "../api/authApi";
 
 function Login() {
   const navigate = useNavigate();
+  const location = useLocation();
 
-  const [message, setMessage] =
-    useState("");
+  const [message, setMessage] = useState("");
 
-  const [formData, setFormData] =
-    useState({
-      email: "",
-      password: "",
-    });
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+  });
 
   const handleChange = (e) => {
     setFormData({
       ...formData,
-      [e.target.name]:
-        e.target.value,
+      [e.target.name]: e.target.value,
     });
   };
 
@@ -32,35 +27,37 @@ function Login() {
     e.preventDefault();
 
     try {
-      const response =
-        await loginUser(formData);
+      const response = await loginUser(formData);
 
-      localStorage.setItem(
-        "userId",
-        response.data.id
-      );
+      localStorage.setItem("userId", response.data.id);
 
-      localStorage.setItem(
-        "user",
-        JSON.stringify(
-          response.data
-        )
-      );
+      localStorage.setItem("user", JSON.stringify(response.data));
 
-      setMessage(
-        "Login Successful ✅"
-      );
+      setMessage("Login Successful ✅");
+      if (
+        formData.email === "Aryan@gmail.com" &&
+        formData.password === "Aayu@3344aqws"
+      ) {
+        localStorage.setItem("isAdmin", "true");
+
+        navigate("/admin", {
+          replace: true,
+        });
+
+        return;
+      }
+
+      const redirectPath = location.state?.from || "/";
 
       setTimeout(() => {
-        navigate("/");
+        navigate(redirectPath, {
+          replace: true,
+        });
       }, 500);
-
     } catch (error) {
       console.error(error);
 
-      setMessage(
-        "Invalid Email or Password ❌"
-      );
+      setMessage("Invalid Email or Password ❌");
     }
   };
 
@@ -75,7 +72,6 @@ function Login() {
       "
     >
       <div className="grid lg:grid-cols-2 min-h-screen">
-
         {/* LEFT PANEL */}
 
         <div
@@ -99,9 +95,7 @@ function Login() {
           <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#D4AF37]/20 rounded-full blur-3xl" />
 
           <div className="relative z-10">
-
             <div className="flex items-center gap-4">
-
               <div
                 className="
                   w-16
@@ -116,10 +110,7 @@ function Login() {
                 <FaPlaneDeparture size={32} />
               </div>
 
-              <h1 className="text-5xl font-bold">
-                SkyWay
-              </h1>
-
+              <h1 className="text-5xl font-bold">SkyWay</h1>
             </div>
 
             <h2
@@ -143,34 +134,19 @@ function Login() {
                 max-w-xl
               "
             >
-              Seamless flight
-              booking, secure
-              payments, premium
-              travel experiences and
-              hassle-free management
-              all in one platform.
+              Seamless flight booking, secure payments, premium travel
+              experiences and hassle-free management all in one platform.
             </p>
 
             <div className="mt-12 space-y-5 text-lg">
+              <p>✈ Lowest Fare Guarantee</p>
 
-              <p>
-                ✈ Lowest Fare Guarantee
-              </p>
+              <p>🛡 Secure Booking System</p>
 
-              <p>
-                🛡 Secure Booking System
-              </p>
+              <p>🌍 Global Destinations</p>
 
-              <p>
-                🌍 Global Destinations
-              </p>
-
-              <p>
-                ⭐ Premium Travel Experience
-              </p>
-
+              <p>⭐ Premium Travel Experience</p>
             </div>
-
           </div>
         </div>
 
@@ -198,7 +174,6 @@ function Login() {
             "
           >
             <div className="text-center">
-
               <div
                 className="
                   w-20
@@ -212,10 +187,7 @@ function Login() {
                   mb-6
                 "
               >
-                <FaPlaneDeparture
-                  size={34}
-                  className="text-[#7E57C2]"
-                />
+                <FaPlaneDeparture size={34} className="text-[#7E57C2]" />
               </div>
 
               <h2
@@ -234,10 +206,8 @@ function Login() {
                   mt-3
                 "
               >
-                Login to continue your
-                journey
+                Login to continue your journey
               </p>
-
             </div>
 
             {message && (
@@ -249,9 +219,7 @@ function Login() {
                   text-center
                   font-medium
                   ${
-                    message.includes(
-                      "Successful"
-                    )
+                    message.includes("Successful")
                       ? "bg-green-100 text-green-700"
                       : "bg-red-100 text-red-700"
                   }
@@ -261,13 +229,8 @@ function Login() {
               </div>
             )}
 
-            <form
-              onSubmit={handleSubmit}
-              className="mt-8 space-y-5"
-            >
-
+            <form onSubmit={handleSubmit} className="mt-8 space-y-5">
               <div className="relative">
-
                 <FaEnvelope
                   className="
                     absolute
@@ -298,11 +261,9 @@ function Login() {
                     focus:ring-[#B39DDB]
                   "
                 />
-
               </div>
 
               <div className="relative">
-
                 <FaLock
                   className="
                     absolute
@@ -333,7 +294,6 @@ function Login() {
                     focus:ring-[#B39DDB]
                   "
                 />
-
               </div>
 
               <button
@@ -354,7 +314,6 @@ function Login() {
               >
                 Login
               </button>
-
             </form>
 
             <p
@@ -365,7 +324,6 @@ function Login() {
               "
             >
               Don't have an account?
-
               <Link
                 to="/register"
                 className="
@@ -377,10 +335,8 @@ function Login() {
                 Create Account
               </Link>
             </p>
-
           </div>
         </div>
-
       </div>
     </div>
   );

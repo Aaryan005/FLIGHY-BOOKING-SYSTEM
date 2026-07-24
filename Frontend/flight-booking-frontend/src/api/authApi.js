@@ -56,7 +56,7 @@ export const updateProfile = (
 ) => {
 
   return axios.put(
-    `/api/users/profile/${userId}`,
+    `${BASE_URL}/profile/${userId}`,
     data
   );
 
