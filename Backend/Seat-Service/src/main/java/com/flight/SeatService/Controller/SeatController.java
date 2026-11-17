@@ -101,14 +101,21 @@ public class SeatController {
 
 
 
-        @PostMapping("/generate/{flightId}")
-        public String generateSeats(
-                @PathVariable Long flightId) {
+    @PostMapping("/generate/{flightId}")
+    public String generateSeats(
+            @PathVariable Long flightId) {
 
-            seatGenerationService.generateSeats(flightId);
+        System.out.println(
+                "GENERATING SEATS FOR FLIGHT : "
+                        + flightId
+        );
 
-            return "Seats generated successfully";
-        }
+        seatGenerationService.generateSeats(
+                flightId
+        );
+
+        return "Seats generated successfully";
+    }
 
 
 

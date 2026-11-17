@@ -291,9 +291,12 @@ useEffect(() => {
                   Revenue
                 </p>
 
-                <h2 className="text-3xl font-bold text-[#D4AF37] mt-2">
-                  ₹{stats.revenue}
-                </h2>
+               <h2 className="text-3xl font-bold text-[#D4AF37] mt-2">
+  ₹{stats.revenue.toLocaleString("en-IN", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}
+</h2>
 
               </div>
 

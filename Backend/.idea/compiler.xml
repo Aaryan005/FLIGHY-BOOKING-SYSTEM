@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Annotation profile for Additional-service" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.46/lombok-1.18.46.jar" />
+        </processorPath>
+        <module name="booking-service" />
+        <module name="ticket-Service" />
+        <module name="Master-Service" />
+        <module name="Seat-Service" />
+        <module name="Additional-service" />
+        <module name="flight-service" />
+        <module name="User-Service" />
+      </profile>
+    </annotationProcessing>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="Additional-service" options="-parameters" />
+      <module name="Master-Service" options="-parameters" />
+      <module name="Seat-Service" options="-parameters" />
+      <module name="User-Service" options="-parameters" />
+      <module name="booking-service" options="-parameters" />
+      <module name="flight-service" options="-parameters" />
+      <module name="ticket-Service" options="-parameters" />
+    </option>
+  </component>
+</project>

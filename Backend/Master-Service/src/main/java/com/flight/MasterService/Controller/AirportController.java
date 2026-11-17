@@ -58,4 +58,21 @@ public class AirportController {
                 id
         );
     }
+    @PutMapping("/{id}")
+    public AirportResponse updateAirport(
+            @PathVariable Long id,
+            @RequestBody AirportRequest request) {
+
+        return airportService.updateAirport(
+                id,
+                request
+        );
+    }
+
+    @DeleteMapping("/{id}")
+    public void deleteAirport(
+            @PathVariable Long id) {
+
+        airportService.deleteAirport(id);
+    }
 }

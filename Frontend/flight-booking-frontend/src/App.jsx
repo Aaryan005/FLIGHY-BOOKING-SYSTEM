@@ -11,23 +11,23 @@ import FlightResults from "./pages/User/Flight/FlightResults";
 import FlightDetails from "./pages/User/Flight/FlightDetails";
 
 import AdminDashboard from "./pages/Admin/AdminDashboard";
-import AirportManagement from "./pages/admin/airport/AirportManagement";
-import AddAirport from "./pages/admin/airport/AddAirport";
-import EditAirport from "./pages/admin/airport/EditAirport";
+import AirportManagement from "./pages/Admin/airport/AirportManagement";
+import AddAirport from "./pages/Admin/airport/AddAirport";
+import EditAirport from "./pages/Admin/airport/EditAirport";
 
-import FlightManagement from "./pages/admin/flight/FlightManagement";
-// import AddFlight from "./pages/admin/flight/AddFlight";
-// import EditFlight from "./pages/admin/flight/EditFlight";
+import FlightManagement from "./pages/Admin/flight/FlightManagement";
+// import AddFlight from "./pages/Admin/flight/AddFlight";
+// import EditFlight from "./pages/Admin/flight/EditFlight";
 import AdminLayout from "./layouts/AdminLayout";
 
-import BookingManagement from "./pages/admin/Booking/BookingManagement";
-import ViewBooking from "./pages/admin/Booking/ViewBooking";
-import AdminSeats from "./pages/admin/Seat/AdminSeats";
+import BookingManagement from "./pages/Admin/Booking/BookingManagement";
+import ViewBooking from "./pages/Admin/Booking/ViewBooking";
+import AdminSeats from "./pages/Admin/Seat/AdminSeats";
 import BookingReview from "./pages/User/Booking/BookingReview";
 import BookingSuccess from "./pages/User/Booking/BookingSuccess";
 import MyBookings from "./pages/User/Booking/MyBookings";
 
-import AdminServicePricing from "./pages/admin/AdditionalService/AdminServicePricing";
+import AdminServicePricing from "./pages/Admin/AdditionalService/AdminServicePricing";
 
 import AdditionalServices from "./pages/AdditionalServices";
 import PassengerDetails from "./pages/PassengerDetails";

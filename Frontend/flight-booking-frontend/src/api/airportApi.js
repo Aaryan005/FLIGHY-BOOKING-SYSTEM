@@ -36,6 +36,11 @@ export const updateAirport = async (
   airportId,
   airportData
 ) => {
+
+  console.log(
+    `${BASE_URL}/${airportId}`
+  );
+
   const response = await axios.put(
     `${BASE_URL}/${airportId}`,
     airportData

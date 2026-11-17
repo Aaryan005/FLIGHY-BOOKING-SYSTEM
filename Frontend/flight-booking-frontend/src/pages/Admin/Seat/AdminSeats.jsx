@@ -72,6 +72,7 @@ function AdminSeats() {
   };
 
   const handleFlightChange = async (e) => {
+    console.log("DROPDOWN CHANGED");
     const flightId = e.target.value;
 
     setSelectedFlight(flightId);
@@ -132,14 +133,17 @@ function AdminSeats() {
   );
 
   const availableSeats = seats.filter(
-    (seat) => seat.status === "AVAILABLE",
-  ).length;
+  (seat) => seat.seatStatus === "AVAILABLE",
+).length;
 
-  const reservedSeats = seats.filter(
-    (seat) => seat.status === "RESERVED",
-  ).length;
+const reservedSeats = seats.filter(
+  (seat) => seat.seatStatus === "RESERVED",
+).length;
 
-  const bookedSeats = seats.filter((seat) => seat.status === "BOOKED").length;
+const bookedSeats = seats.filter(
+  (seat) => seat.seatStatus === "BOOKED"
+).length;
+
   return (
     <div>
       <div className="mb-8">
@@ -197,7 +201,8 @@ function AdminSeats() {
                   destinationAirport?.cityName ||
                   destinationAirport?.airportName ||
                   "Unknown"}
-                )
+                ){" | "}
+                {flight.departureTime?.substring(0, 10)}
               </option>
             );
           })}
@@ -307,14 +312,14 @@ function AdminSeats() {
     shadow-md
     transition
     hover:scale-105
-    ${getSeatColor(seat.status)}
+    ${getSeatColor(seat.seatStatus)}
   `}
             >
               <div className="font-bold text-lg">{seat.seatNumber}</div>
 
               <div className="text-xs">{seat.seatClass}</div>
 
-              <div className="text-xs mt-1">{seat.status}</div>
+              <div className="text-xs mt-1">{seat.seatStatus}</div>
             </div>
           ))}
         </div>

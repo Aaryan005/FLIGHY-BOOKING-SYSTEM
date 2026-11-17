@@ -187,9 +187,17 @@ public class FlightGenerationServiceImpl
 
                 } catch (Exception e) {
 
+                    savedFlight.setActive(false);
+
+                    flightRepository.save(savedFlight);
+
                     System.out.println(
-                            "Seat generation failed for Flight ID : "
+                            "Seat generation failed. Flight deactivated. Flight ID : "
                                     + savedFlight.getFlightId()
+                    );
+
+                    System.out.println(
+                            "Error : " + e.getMessage()
                     );
                 }
             }

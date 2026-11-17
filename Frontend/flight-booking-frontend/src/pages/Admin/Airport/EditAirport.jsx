@@ -24,27 +24,27 @@ function EditAirport() {
   useEffect(() => {
     const loadAirport = async () => {
       try {
-        const response =
-          await getAirportById(
-            airportId
-          );
+        const airportData =
+  await getAirportById(
+    airportId
+  );
 
-        setAirport({
-          airportCode:
-            response.data.airportCode || "",
+setAirport({
+  airportCode:
+    airportData.airportCode || "",
 
-          airportName:
-            response.data.airportName || "",
+  airportName:
+    airportData.airportName || "",
 
-          city:
-            response.data.city || "",
+  city:
+    airportData.city || "",
 
-          country:
-            response.data.country || "",
+  country:
+    airportData.country || "",
 
-          airportCharge:
-            response.data.airportCharge || "",
-        });
+  airportCharge:
+    airportData.airportCharge || "",
+});
       } catch (error) {
         console.error(
           "Fetch Airport Error:",

@@ -129,7 +129,7 @@ public class UserServiceImpl implements UserService {
                 userRepository
                         .findById(userId)
                         .orElseThrow(
-                                () -> new RuntimeException(
+                                () -> new UserNotFoundException(
                                         "User not found"
                                 )
                         );
